@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import claims from '../src/data/claims.generated.json' with { type: 'json' };
 import * as claimReview from '../src/data/apple-claim-review.js';
+import * as appendixReview from '../src/data/apple-appendix-review.js';
 import * as clientTrust from '../src/data/apple-client-trust.js';
 import * as logging from '../src/data/apple-logging.js';
 import * as visuals from '../src/data/apple-visuals.js';
@@ -32,7 +33,7 @@ function collectRefs(value, refs = []) {
   return refs;
 }
 test('all internal refs resolve to public canonical source URLs', () => {
-  const refs = [...allClaimRefs(), ...mdxRefs(), ...collectRefs(visuals), ...collectRefs(claimReview), ...collectRefs(clientTrust), ...collectRefs(logging)];
+  const refs = [...allClaimRefs(), ...mdxRefs(), ...collectRefs(visuals), ...collectRefs(claimReview), ...collectRefs(appendixReview), ...collectRefs(clientTrust), ...collectRefs(logging)];
   assert.ok(refs.length > 0);
   for (const ref of refs) {
     const resolved = sourceForRef(ref);

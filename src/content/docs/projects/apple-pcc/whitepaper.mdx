@@ -17,9 +17,17 @@ Apple Private Cloud Compute는 “클라우드도 기기처럼 신뢰한다”�
 
 ## 읽기 전에
 
-이 글은 Apple의 공개 문서와 pcc-ref corpus에 근거한 분석이다. Apple이 직접 말한 요구사항과, 이 atlas가 비교를 위해 재구성한 해석을 구분한다. “보장”처럼 강한 표현은 공개 문서의 설계 설명 범위에서만 읽어야 하며, 운영 backend나 hardware root of trust까지 자동으로 닫힌다는 뜻은 아니다. 현재 첫 vertical은 Apple silicon 기반 PCC Security Guide를 중심으로 하며, 2026년에 발표된 Google Cloud/NVIDIA 확장 PCC는 별도 확장 분석이 필요한 최신 범위로 표시한다.
+이 글은 Apple의 공개 문서와 pinned Apple source corpus에 근거한 분석이다. Apple이 직접 말한 요구사항과, 이 atlas가 비교를 위해 재구성한 해석을 구분한다. “보장”처럼 강한 표현은 공개 문서의 설계 설명 범위에서만 읽어야 하며, 운영 backend나 hardware root of trust까지 자동으로 닫힌다는 뜻은 아니다. 현재 첫 vertical은 Apple silicon 기반 PCC Security Guide를 중심으로 하며, 2026년에 발표된 Google Cloud/NVIDIA 확장 PCC는 별도 확장 분석이 필요한 최신 범위로 표시한다.
 
 <WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/private-cloud-compute.md:34-40|apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-54|apple/wiki/sources/apple-official-blog/expanding-pcc.md:24-38" />
+
+## 이 글을 읽는 순서
+
+빠르게 읽을 때는 먼저 시스템 개요와 device trust를 보고, 그 다음 [기술 부록의 request flow detail](../technical-appendix/#request-flow-detail)과 [attestation bundle anatomy](../technical-appendix/#attestation-bundle-anatomy)로 내려가면 된다. Release transparency는 본문의 큰 그림 뒤에 [release transparency anatomy](../technical-appendix/#release-transparency-anatomy)와 [release transparency map](../technical-appendix/#release-transparency-map)을 함께 본다.
+
+검증 표면을 따질 때는 [Apple Intelligence Report anatomy](../technical-appendix/#apple-intelligence-report-anatomy), [VRE/source matrix](../technical-appendix/#vre-source-matrix), [logging telemetry egress map](../technical-appendix/#logging-telemetry-egress-map)을 분리해서 읽는다. 남는 운영 질문은 [threat/control map](../technical-appendix/#threat-control-map)에 모았다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-35|apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:22-42|apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34|apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37" />
 
 ## Apple PCC가 풀려는 문제
 
@@ -69,6 +77,10 @@ Apple PCC의 강점은 release transparency가 단순한 설명이 아니라 app
 
 <AppleTransparencyMap />
 
+더 깊은 해부는 [release transparency anatomy](../technical-appendix/#release-transparency-anatomy), [attestation bundle anatomy](../technical-appendix/#attestation-bundle-anatomy), [Apple Intelligence Report anatomy](../technical-appendix/#apple-intelligence-report-anatomy)에 두었다. 본문에서는 release evidence와 user report를 운영 관측성 증거로 확대하지 않는 선만 유지한다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/appendix_transparencylog.md:24-35|apple/wiki/sources/apple-private-cloud-compute/appendix_attestationbundle.md:22-33|apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37" />
+
 ## VRE와 source code의 의미
 
 VRE는 PCC software stack을 Apple silicon Mac에서 boot하고 연구할 수 있게 해주는 강한 도구다. 공개 source code도 CloudAttestation, Thimble, splunkloggingd, srd_tools 등 보안 핵심 경로 분석에 도움이 된다. 다만 Apple 문서는 공개 source가 production binary의 reproducible-build proof가 아니며, VRE도 real SEP/GPU 경로를 완전히 재현하지 않는다고 선을 긋는다.
@@ -81,9 +93,11 @@ VRE는 PCC software stack을 Apple silicon Mac에서 boot하고 연구할 수 �
 
 <WhitepaperSourceNote title="남는 질문 근거" refs="apple/wiki/sources/apple-private-cloud-compute/management.md:39-57|apple/wiki/sources/apple-private-cloud-compute/management.md:87-126|apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37" />
 
+부록의 [threat/control map](../technical-appendix/#threat-control-map)은 이 남는 질문을 non-targetability, observability egress, runtime config/assets, source/VRE caveat로 다시 나눈다.
+
 ## 비교 준비 상태
 
-Apple PCC는 Meta PP보다 transparency/VRE/source-code 검토 표면이 풍부하다. 반대로 Apple silicon, SEP, first-party hardware root, production provisioning이라는 Apple-specific trust anchor가 더 크다. 2026년 Google Cloud/NVIDIA 확장 PCC는 같은 핵심 요구사항을 유지한다고 설명되지만, NVIDIA Confidential Computing, Intel TDX, Google Titan을 포함하므로 별도 hardware/runtime 분석 축이 필요하다. 비교표를 만들 때는 request routing, client attestation, release transparency, logging egress, source/VRE availability, user-facing report, 남는 운영 질문을 같은 축으로 맞춰야 한다.
+Apple PCC는 transparency, VRE, source-code 검토 표면을 풍부하게 공개한다. 반대로 Apple silicon, SEP, first-party hardware root, production provisioning이라는 Apple-specific trust anchor가 크다. 2026년 Google Cloud/NVIDIA 확장 PCC는 같은 핵심 요구사항을 유지한다고 설명되지만, NVIDIA Confidential Computing, Intel TDX, Google Titan을 포함하므로 별도 hardware/runtime 분석 축이 필요하다. 비교표를 만들 때는 request routing, client attestation, release transparency, logging egress, source/VRE availability, user-facing report, 남는 운영 질문을 같은 축으로 맞춰야 한다.
 
 ## 결론
 

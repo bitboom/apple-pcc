@@ -4,7 +4,7 @@
   "pccRefCommit": "4baf997",
   "vendor": "apple",
   "product": "private-cloud-compute",
-  "sourceCount": 19,
+  "sourceCount": 20,
   "sources": [
     {
       "id": "apple-pcc-blog-new-frontier-2024-06",
@@ -135,6 +135,19 @@
       "machineUrl": "https://security.apple.com/data/documentation/private-cloud-compute/runtimeconfigassets.json",
       "renderTarget": "apple/wiki/sources/apple-private-cloud-compute/runtimeconfigassets.md",
       "sourceSha256": "6ef9191adec580f01f2f93933661c05614f6c76301a93ab184ee960b35834834"
+    },
+    {
+      "id": "apple-private-cloud-compute-transitivetrust",
+      "title": "Transitive Trust",
+      "role": "transitive trust and request execution log",
+      "kind": "docc-json",
+      "tier": "official-primary",
+      "evidenceScore": 100,
+      "date": "2026-06-29",
+      "canonicalUrl": "https://security.apple.com/documentation/private-cloud-compute/transitivetrust",
+      "machineUrl": "https://security.apple.com/data/documentation/private-cloud-compute/transitivetrust.json",
+      "renderTarget": "apple/wiki/sources/apple-private-cloud-compute/transitivetrust.md",
+      "sourceSha256": "06b54612e3cfc429d94c378aeca686df9648a7fc55a9a36600522063a1d1fba6"
     },
     {
       "id": "apple-private-cloud-compute-releasetransparency",

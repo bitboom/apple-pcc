@@ -2,7 +2,7 @@
 import { appleLoggingChannels, appleLoggingThreats } from '../data/apple-logging.js';
 import SourceRefs from './SourceRefs.astro';
 ---
-<section class="visual-card apple-map-card" aria-label="Apple PCC logging and telemetry egress map">
+<section id="logging-telemetry-egress-map" class="visual-card apple-map-card" aria-label="Apple PCC logging and telemetry egress map">
   <div class="visual-heading"><p class="visual-kicker">LOGGING / TELEMETRY EGRESS</p><h3>PCC logging, telemetry, diagnostics egress map</h3><p>Apple PCC는 “로그가 전혀 없다”가 아니라 general-purpose access를 배제하고 제한된 export point와 policy-covered filtering으로 관측성을 다룬다고 읽어야 한다.</p></div>
   <div class="apple-lane-grid three">
     <article><span class="lane-title">PCC node 내부</span><strong>os_log, CloudMetrics, cloudremotediagd</strong><p>PCC apps, CloudBoard, TIE, device metrics, crash/panic/security event producers.</p></article>

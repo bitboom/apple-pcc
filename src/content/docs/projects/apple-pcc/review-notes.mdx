@@ -12,7 +12,7 @@ sidebar:
 
 ## 근거
 
-초기 seed는 pcc-ref의 Apple rendered markdown과 Apple canonical DocC/Blog URL에 기반한다. line reference는 public site에는 노출하지 않고, citation resolver가 canonical source URL로 묶어 표시한다.
+초기 seed는 Apple rendered markdown snapshot과 Apple canonical DocC/Blog URL에 기반한다. line reference는 public site에는 노출하지 않고, citation resolver가 canonical source URL로 묶어 표시한다.
 
 ## 주장 강도
 
@@ -20,6 +20,14 @@ sidebar:
 - 중간: logging/telemetry egress 구조와 source-inspectable policy
 - 제한적: production backend retention, operator ACL, incident workflow, exact telemetry sample
 - 주의: VRE/source code는 분석 aid이지 reproducible-build proof가 아니다
+
+## Appendix parity surfaces
+
+- 완료: `request-flow-detail`은 orchestration/token/relay, DEK/REK wrapping, transitive trust/REL을 같은 request evidence 흐름으로 묶었다.
+- 완료: `release-transparency-anatomy`, `attestation-bundle-anatomy`, `apple-intelligence-report-anatomy`는 release evidence, request attestation, user-facing report를 분리한다.
+- 완료: `vre-source-matrix`는 source/VRE를 analysis aid로 제한하고 2026 Google Cloud/NVIDIA 확장은 scope-qualified caveat로 표시한다.
+- 완료: `threat-control-map`은 non-targetability, logging/ops egress, runtime config/assets, source/VRE overclaim risk를 backlog 질문과 연결한다.
+- 유지: `logging-telemetry-egress-map`과 `release-transparency-map`은 stable anchor로 appendix에서 직접 링크한다.
 
 ## 독립 검증 backlog
 

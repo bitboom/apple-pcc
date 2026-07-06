@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import * as claimReview from '../src/data/apple-claim-review.js';
+import * as appendixReview from '../src/data/apple-appendix-review.js';
 import * as clientTrust from '../src/data/apple-client-trust.js';
 import * as logging from '../src/data/apple-logging.js';
 import * as visuals from '../src/data/apple-visuals.js';
@@ -48,7 +49,7 @@ function collectRefs(value, refs = []) {
   else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) key === 'refs' && Array.isArray(item) ? refs.push(...item) : collectRefs(item, refs);
   return refs;
 }
-for (const [name, module] of Object.entries({ visuals, claimReview, clientTrust, logging })) {
+for (const [name, module] of Object.entries({ visuals, claimReview, appendixReview, clientTrust, logging })) {
   const refs = collectRefs(module);
   if (!refs.length) errors.push(`${name} data has no source refs`);
   for (const ref of refs) checkRef(ref);

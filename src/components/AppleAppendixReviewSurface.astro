@@ -1,0 +1,128 @@
+---
+import {
+  appleAttestationBundleAnatomy,
+  appleIntelligenceReportAnatomy,
+  appleReleaseTransparencyAnatomy,
+  appleRequestFlowDetail,
+  appleThreatControlMap,
+  appleVreSourceMatrix,
+} from '../data/apple-appendix-review.js';
+import SourceRefs from './SourceRefs.astro';
+---
+
+<section id="request-flow-detail" class="visual-card apple-map-card" aria-label="Apple PCC request flow detail">
+  <div class="visual-heading">
+    <p class="visual-kicker">REQUEST FLOW DETAIL</p>
+    <h3>요청 흐름과 key release 경계</h3>
+    <p>request orchestration, anonymous token, relay, node attestation, DEK/REK wrapping을 한 흐름으로 읽되 trust anchor와 payload 밖 메타데이터를 분리한다.</p>
+  </div>
+  <ol class="flow-list">
+    {appleRequestFlowDetail.map((row) => (
+      <li class="flow-step">
+        <span class="step-num">{row.step}</span>
+        <div>
+          <div class="pill-row"><span class="pill product">{row.id}</span></div>
+          <h4>{row.title}</h4>
+          <p>{row.summary}</p>
+          <p><strong>주의:</strong> {row.caveat}</p>
+          <SourceRefs refs={row.refs} />
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<section id="release-transparency-anatomy" class="visual-card apple-map-card" aria-label="Apple PCC release transparency anatomy">
+  <div class="visual-heading">
+    <p class="visual-kicker">RELEASE TRANSPARENCY ANATOMY</p>
+    <h3>Release transparency anatomy</h3>
+    <p>release digest, inclusion/consistency proof, auditor API는 강한 검토 표면이다. 하지만 runtime logging/telemetry egress와는 다른 증거 계층이다.</p>
+  </div>
+  <div class="matrix-list">
+    {appleReleaseTransparencyAnatomy.map((row) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill">{row.layer}</span></div>
+        <h4>{row.title}</h4>
+        <p>{row.summary}</p>
+        <p><strong>경계:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="attestation-bundle-anatomy" class="visual-card apple-map-card" aria-label="Apple PCC attestation bundle anatomy">
+  <div class="visual-heading">
+    <p class="visual-kicker">ATTESTATION BUNDLE ANATOMY</p>
+    <h3>Attestation bundle anatomy</h3>
+    <p>bundle은 기기가 요청 key를 release하기 전에 보는 node/release evidence다. schema와 제약을 hardware/provisioning trust anchor와 함께 읽는다.</p>
+  </div>
+  <div class="matrix-list compact">
+    {appleAttestationBundleAnatomy.map((row) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill muted">{row.layer}</span></div>
+        <h4>{row.title}</h4>
+        <p>{row.summary}</p>
+        <p><strong>주의:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="apple-intelligence-report-anatomy" class="visual-card apple-map-card" aria-label="Apple Intelligence Report anatomy">
+  <div class="visual-heading">
+    <p class="visual-kicker">APPLE INTELLIGENCE REPORT</p>
+    <h3>Apple Intelligence Report anatomy</h3>
+    <p>사용자-facing report는 요청에 사용된 attestation bundle을 검토하는 표면이다. release transparency, report, operational observability를 서로 대체하지 않는다.</p>
+  </div>
+  <div class="matrix-list compact">
+    {appleIntelligenceReportAnatomy.map((row) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill product">{row.layer}</span></div>
+        <h4>{row.title}</h4>
+        <p>{row.summary}</p>
+        <p><strong>남는 질문:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="vre-source-matrix" class="visual-card apple-map-card" aria-label="Apple PCC VRE and source matrix">
+  <div class="visual-heading">
+    <p class="visual-kicker">VRE / SOURCE MATRIX</p>
+    <h3>VRE와 source code의 검토 범위</h3>
+    <p>VRE와 source는 분석 가능성을 크게 넓히지만 production equivalence나 reproducible-build proof로 과대해석하지 않는다.</p>
+  </div>
+  <div class="matrix-list">
+    {appleVreSourceMatrix.map((row) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill">{row.axis}</span></div>
+        <h4>{row.title}</h4>
+        <p>{row.summary}</p>
+        <p><strong>Caveat:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>
+
+<section id="threat-control-map" class="visual-card apple-map-card" aria-label="Apple PCC threat control map">
+  <div class="visual-heading">
+    <p class="visual-kicker">THREAT / CONTROL MAP</p>
+    <h3>Threat, control, remaining question</h3>
+    <p>공개 문서가 닫는 질문과 남겨 두는 질문을 분리한다. 특히 운영 retention, operator ACL, incident workflow, telemetry sample은 appendix backlog에 남긴다.</p>
+  </div>
+  <div class="matrix-list">
+    {appleThreatControlMap.map((row) => (
+      <article class="matrix-card caveat-card">
+        <div class="pill-row"><span class="pill context">{row.id}</span></div>
+        <h4>{row.risk}</h4>
+        <p><strong>Control:</strong> {row.control}</p>
+        <p><strong>남는 질문:</strong> {row.remainingQuestion}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>
