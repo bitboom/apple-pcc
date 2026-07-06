@@ -15,6 +15,38 @@ export const appleLoggingBoundaryNotes = [
   },
 ];
 
+
+export const appleLoggingExcluded = [
+  {
+    id: 'interactive-shell-debugging',
+    title: 'Interactive shell / remote debugging',
+    summary: 'PCC는 SRE interactive shell, remote shell, Developer Mode, 일반 debugging workflow를 배제하고 purpose-built operational interfaces로 대체한다.',
+    caveat: '이는 관측성이 없다는 뜻이 아니라 open-ended privileged interface를 제한된 export/management point로 바꾼다는 뜻이다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:28-35', 'apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28'],
+  },
+  {
+    id: 'sysdiagnose',
+    title: 'Sysdiagnose archive',
+    summary: 'PCC node가 Restricted Execution Mode에 들어가면 sysdiagnose는 비활성화되고, PCC는 specific and necessary data collection을 사용한다고 설명된다.',
+    caveat: 'targeted collection이 무엇을 포함하는지는 각 export point별로 다시 확인해야 한다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:28-35'],
+  },
+  {
+    id: 'os-analytics',
+    title: 'OS Analytics opt-in reporting',
+    summary: 'PCC는 OS의 opt-in analytics, diagnostics, usage reporting 대신 PCC-specific privacy policy를 적용할 수 있는 mechanism을 사용한다고 설명된다.',
+    caveat: '이는 CloudMetrics/security events 같은 PCC-specific observability가 존재한다는 사실과 함께 읽어야 한다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:28-35'],
+  },
+  {
+    id: 'execution-traces',
+    title: 'High-resolution execution traces',
+    summary: 'Instruments Time Profiler 같은 detailed execution-trace recording은 side-channel risk 때문에 의도적으로 제외된 도구로 설명된다.',
+    caveat: 'performance debugging 필요는 CloudRemoteDiagnostics나 metrics 같은 제한 표면으로 이동한다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:28-35'],
+  },
+];
+
 export const appleLoggingChannels = [
   {
     id: 'metrics',
@@ -67,7 +99,7 @@ export const appleLoggingChannels = [
     caveat: 'Apple은 panic report가 iOS/macOS와 같은 contents이고 PCC에서 추가 redaction이 없다고 설명하므로, 이 row는 별도 high-caution egress로 읽는다.',
     refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:81-85'],
     sourceLinks: [
-      { label: 'splunkloggingd crash/panic path', url: 'https://github.com/apple/security-pcc/tree/main/darwinOSBits/splunkloggingd/Monitoring/CrashMonitor.swift' },
+      { label: 'PanicMonitor.swift', url: 'https://github.com/apple/security-pcc/tree/main/darwinOSBits/splunkloggingd/Monitoring/PanicMonitor.swift' },
     ],
   },
   {
@@ -81,6 +113,7 @@ export const appleLoggingChannels = [
     refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:87-102', 'apple/wiki/sources/apple-private-cloud-compute/softwarelayering.md:149-154'],
     sourceLinks: [
       { label: 'CloudRemoteDiagnostics', url: 'https://github.com/apple/security-pcc/tree/main/CloudRemoteDiagnostics/' },
+      { label: 'SpindumpHandler.swift', url: 'https://github.com/apple/security-pcc/tree/main/CloudRemoteDiagnostics/CloudRemoteDiagnosticsCore/SpindumpHandler.swift' },
     ],
   },
   {
@@ -103,8 +136,8 @@ export const appleLoggingChannels = [
     caveat: 'event-loss telemetry, exact event schema, detection rule contents, backend aggregation and retention remain independent review backlog.',
     refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:110-126'],
     sourceLinks: [
-      { label: 'SecurityMonitorLite', url: 'https://github.com/apple/security-pcc/tree/main/SecurityMonitorLite/' },
       { label: 'securitymonitorlited/EventHorizon', url: 'https://github.com/apple/security-pcc/tree/main/EventHorizon/securitymonitorlited/' },
+      { label: 'PCCFrontend.swift', url: 'https://github.com/apple/security-pcc/tree/main/EventHorizon/EventHorizon/Sources/EventHorizon/Frontends/PCCFrontend.swift' },
     ],
   },
   {

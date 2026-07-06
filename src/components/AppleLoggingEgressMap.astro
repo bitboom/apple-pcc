@@ -1,5 +1,5 @@
 ---
-import { appleLoggingBoundaryNotes, appleLoggingChannels, appleLoggingThreats } from '../data/apple-logging.js';
+import { appleLoggingBoundaryNotes, appleLoggingChannels, appleLoggingExcluded, appleLoggingThreats } from '../data/apple-logging.js';
 import SourceRefs from './SourceRefs.astro';
 ---
 <section id="logging-telemetry-egress-map" class="visual-card apple-map-card" aria-label="Apple PCC logging and telemetry egress map">
@@ -12,6 +12,18 @@ import SourceRefs from './SourceRefs.astro';
         <p>{note.summary}</p>
         <p><strong>경계:</strong> {note.caveat}</p>
         <SourceRefs refs={note.refs} />
+      </article>
+    ))}
+  </div>
+  <h4>Intentional exclusions</h4>
+  <div class="matrix-list compact">
+    {appleLoggingExcluded.map((row) => (
+      <article class="matrix-card caveat-card">
+        <div class="pill-row"><span class="pill muted">{row.id}</span></div>
+        <h4>{row.title}</h4>
+        <p>{row.summary}</p>
+        <p><strong>주의:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
       </article>
     ))}
   </div>

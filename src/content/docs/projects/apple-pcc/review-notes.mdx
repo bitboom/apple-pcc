@@ -37,6 +37,7 @@ sidebar:
 | transparency log auditor API로 release inclusion/consistency를 재현할 수 있는가 | release transparency | VRE `pccvre release` output, log leaf sample, proof verification transcript |
 | Apple Intelligence Report의 attestation bundle을 실제 export/sample로 검증할 수 있는가 | user-facing evidence | report sample, pccvre attestation verify transcript |
 | splunkloggingd allowlist와 CloudMetrics policy를 source에서 추적할 수 있는가 | logging egress | `AuditTable.swift`, `MetricsFilter.swift`, policy/cryptex file reference, emitted sample diff |
+| securitymonitorlited 문서 링크와 실제 source path 차이를 추적했는가 | security events | 공식 문서의 `SecurityMonitorLite/` 링크는 stale path이며 실제 public source는 `EventHorizon/securitymonitorlited/`와 `PCCFrontend.swift`로 확인 |
 | panic report가 PCC에서 추가 redaction 없이 전달된다는 설명의 privacy 영향은 무엇인가 | panic egress | panic payload sample, backend retention, incident review policy |
 | systemservicemonitord/denaliSE health metrics와 user-data boundary가 실제 운영에서 어떻게 분리되는가 | service health / firewall metrics | health schema, Denali policy diff, operator ACL, dashboard retention |
 | VRE diagnostic forwarding과 production diagnostic egress의 차이를 명확히 분리했는가 | VRE vs production | VRE config sample, customer secure policy behavior, production docs/source cross-check |
