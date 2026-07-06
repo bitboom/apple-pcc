@@ -1,0 +1,15 @@
+---
+import { resolveCitationRefs } from '../lib/citations.js';
+const { title = '근거', refs = '' } = Astro.props;
+const citations = resolveCitationRefs(refs, { locale: 'ko' });
+---
+<aside class="whitepaper-source-note" aria-label={title}>
+  <strong>{title}</strong>
+  <div class="ref-list compact">
+    {citations.map((citation) => (
+      <a class="source-ref" href={citation.canonicalUrl} target="_blank" rel="noreferrer">
+        {citation.label} ↗
+      </a>
+    ))}
+  </div>
+</aside>

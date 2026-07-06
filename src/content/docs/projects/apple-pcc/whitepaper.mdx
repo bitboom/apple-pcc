@@ -1,0 +1,90 @@
+---
+title: Apple Private Cloud Compute 백서
+sidebar:
+  label: 백서
+---
+
+import WhitepaperNotice from '../../../../components/WhitepaperNotice.astro';
+import WhitepaperSourceNote from '../../../../components/WhitepaperSourceNote.astro';
+import AppleSystemMap from '../../../../components/AppleSystemMap.astro';
+import AppleClientTrustMatrix from '../../../../components/AppleClientTrustMatrix.astro';
+import AppleLoggingEgressMap from '../../../../components/AppleLoggingEgressMap.astro';
+import AppleTransparencyMap from '../../../../components/AppleTransparencyMap.astro';
+
+<WhitepaperNotice eyebrow="읽기 프레임" title="Apple PCC를 검증 가능한 cloud AI privacy 구조로 읽기" tone="warm">
+Apple Private Cloud Compute는 “클라우드도 기기처럼 신뢰한다”는 단순 주장보다 더 구체적인 구조다. 이 문서는 기기 검증, release transparency, no privileged runtime access, logging/telemetry egress, VRE/source-code 검토 가능성을 분리해서 읽는다.
+</WhitepaperNotice>
+
+## 읽기 전에
+
+이 글은 Apple의 공개 문서와 pcc-ref corpus에 근거한 분석이다. Apple이 직접 말한 요구사항과, 이 atlas가 비교를 위해 재구성한 해석을 구분한다. “보장”처럼 강한 표현은 공개 문서의 설계 설명 범위에서만 읽어야 하며, 운영 backend나 hardware root of trust까지 자동으로 닫힌다는 뜻은 아니다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/private-cloud-compute.md:34-40|apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-54" />
+
+## Apple PCC가 풀려는 문제
+
+Apple Intelligence는 가능한 경우 기기에서 처리하지만, 더 큰 모델이 필요한 요청은 cloud compute가 필요하다. PCC는 이때 personal user data가 Apple 일반 cloud 운영자나 임의의 privileged interface에 노출되지 않도록, 요청 처리 경계와 검증 가능한 software release 경계를 함께 설계하려는 구조다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-official-blog/private-cloud-compute.md:33-49|apple/wiki/sources/apple-private-cloud-compute/private-cloud-compute.md:24-40" />
+
+## 설계 목표
+
+Apple 문서가 반복해서 제시하는 축은 다섯 가지다. 요청 데이터는 처리 목적에만 쓰고 남지 않아야 한다. 중요한 보안 속성은 분석 가능한 구성요소로 제한되어야 한다. SRE가 privacy guarantee를 우회할 privileged runtime access는 없어야 한다. 특정 사용자를 겨냥한 소규모 공격은 전체 시스템 공격에 가까운 규모가 필요해야 한다. 마지막으로 연구자는 production build와 transparency log를 통해 공개 약속을 검토할 수 있어야 한다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-54" />
+
+## 시스템 개요
+
+PCC 흐름은 사용자 기기에서 시작한다. 기기는 anonymous authorization을 받고, third-party relay/OHTTP 경로로 요청을 보낸다. PCC Gateway는 eligible node와 attestation 정보를 제공하고, 기기는 release transparency와 attestation bundle을 확인한 뒤 request payload key를 해당 node에만 release한다.
+
+<AppleSystemMap />
+
+## Apple device가 신뢰하는 것
+
+기기가 직접 확인하는 핵심은 node attestation과 release transparency inclusion이다. 반면 Apple silicon, SEP, provisioning, production operations는 여전히 trust anchor에 가깝다. Apple Intelligence Report와 VRE는 검토 표면을 넓히지만, 운영 backend의 retention이나 operator ACL을 대체 증명하지는 않는다.
+
+<AppleClientTrustMatrix />
+
+## 보안 속성
+
+PCC의 보안 속성은 하나의 기술로 닫히지 않는다. stateless 처리, restricted runtime, target diffusion, third-party relay, release transparency, source/VRE tooling이 겹쳐 방어선을 만든다. 이 구조는 TEE만으로 설명되는 모델보다 검토 표면이 넓지만, 공개 문서가 보이는 것은 설계와 검증 인터페이스이지 모든 운영 세부가 아니다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28|apple/wiki/sources/apple-private-cloud-compute/nontargetability.md:35-37|apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34" />
+
+## 위협 모델
+
+Apple 문서는 accidental disclosure, external compromise, physical/internal access를 중심으로 공격을 설명한다. 특히 observability data가 사용자 데이터를 우발적으로 내보내는 위험을 별도 위협으로 다루고, non-targetability가 특정 사용자를 노리는 공격 비용을 키우는 방어선이라고 설명한다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/attacks.md:26-28|apple/wiki/sources/apple-private-cloud-compute/attacks.md:113-119" />
+
+## PCC logging, telemetry, diagnostics egress
+
+Apple PCC도 “운영 관측성이 없다”고 말하지 않는다. 대규모 서비스에는 metrics, logs, crash/panic reports, remote diagnostics, security events가 필요하다. Apple의 주장은 general-purpose shell/debugging/logging을 제거하고, CloudMetrics, splunkloggingd, CloudRemoteDiagnostics 같은 제한된 export point와 allowlist/filtering/rate limit/policy transparency로 user data exposure를 줄인다는 쪽에 가깝다.
+
+<AppleLoggingEgressMap />
+
+## Release transparency와 검증
+
+Apple PCC의 강점은 release transparency가 단순한 설명이 아니라 appendix와 tooling으로 이어진다는 점이다. Release digest, Merkle transparency log, inclusion proof, consistency proof, public binaries, VRE release inspection이 하나의 독립 검토 체계를 만든다. 하지만 이 표면은 runtime operational logs를 공개한다는 뜻이 아니다.
+
+<AppleTransparencyMap />
+
+## VRE와 source code의 의미
+
+VRE는 PCC software stack을 Apple silicon Mac에서 boot하고 연구할 수 있게 해주는 강한 도구다. 공개 source code도 CloudAttestation, Thimble, splunkloggingd, srd_tools 등 보안 핵심 경로 분석에 도움이 된다. 다만 Apple 문서는 공개 source가 production binary의 reproducible-build proof가 아니며, VRE도 real SEP/GPU 경로를 완전히 재현하지 않는다고 선을 긋는다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/sourcecode.md:22-29|apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45|apple/wiki/sources/apple-private-cloud-compute/attacks.md:166-177" />
+
+## 남는 질문
+
+공개 문서만으로는 backend observability retention, operator ACL, incident workflow, exact production telemetry sample, runtime asset governance, Apple silicon/SEP provisioning trust를 완전히 확인하기 어렵다. 또한 Apple Intelligence Report는 요청에 사용된 attestation evidence를 보여주지만, logging backend policy의 증명은 아니다.
+
+<WhitepaperSourceNote title="남는 질문 근거" refs="apple/wiki/sources/apple-private-cloud-compute/management.md:39-57|apple/wiki/sources/apple-private-cloud-compute/management.md:87-126|apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37" />
+
+## 비교 준비 상태
+
+Apple PCC는 Meta PP보다 transparency/VRE/source-code 검토 표면이 풍부하다. 반대로 Apple silicon, SEP, first-party hardware root, production provisioning이라는 Apple-specific trust anchor가 더 크다. 비교표를 만들 때는 request routing, client attestation, release transparency, logging egress, source/VRE availability, user-facing report, 남는 운영 질문을 같은 축으로 맞춰야 한다.
+
+## 결론
+
+Apple PCC는 private AI compute atlas의 두 번째 vertical로 적합하다. 이 첫 skeleton은 요청 흐름, device trust, logging egress, release transparency, VRE/source-code caveat를 같은 문서 구조에 올려 비교 가능한 기반을 만든다. 다음 품질 단계는 source code/VRE 실험과 transparency log inspection을 실제로 재현해 claim strength를 한 단계 더 올리는 것이다.

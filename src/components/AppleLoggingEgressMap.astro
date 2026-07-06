@@ -1,0 +1,33 @@
+---
+import { appleLoggingChannels, appleLoggingThreats } from '../data/apple-logging.js';
+import SourceRefs from './SourceRefs.astro';
+---
+<section class="visual-card apple-map-card" aria-label="Apple PCC logging and telemetry egress map">
+  <div class="visual-heading"><p class="visual-kicker">LOGGING / TELEMETRY EGRESS</p><h3>PCC logging, telemetry, diagnostics egress map</h3><p>Apple PCC는 “로그가 전혀 없다”가 아니라 general-purpose access를 배제하고 제한된 export point와 policy-covered filtering으로 관측성을 다룬다고 읽어야 한다.</p></div>
+  <div class="apple-lane-grid three">
+    <article><span class="lane-title">PCC node 내부</span><strong>os_log, CloudMetrics, cloudremotediagd</strong><p>PCC apps, CloudBoard, TIE, device metrics, crash/panic/security event producers.</p></article>
+    <article><span class="lane-title">경계 통제</span><strong>allowlist, redaction, rate limit, cryptex policy</strong><p>metric dimension/range filtering, log format allowlist, diagnostic function restriction.</p></article>
+    <article><span class="lane-title">외부/인접 표면</span><strong>Apple metrics/log/event services, BMC, VRE collector</strong><p>운영 backend와 연구용 local collector는 분리해서 읽는다.</p></article>
+  </div>
+  <div class="matrix-list compact">
+    {appleLoggingChannels.map((row) => (
+      <article class="matrix-card">
+        <h4>{row.category}</h4>
+        <p><strong>내부:</strong> {row.inside}</p>
+        <p><strong>경계 통제:</strong> {row.boundaryControl}</p>
+        <p><strong>외부:</strong> {row.outside}</p>
+        <p><strong>주의:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+  <h4>Threat / control / remaining question</h4>
+  <div class="matrix-list compact">
+    {appleLoggingThreats.map((row) => (
+      <article class="matrix-card caveat-card">
+        <p><strong>Risk:</strong> {row.risk}</p><p><strong>Control:</strong> {row.control}</p><p><strong>남는 질문:</strong> {row.remainingQuestion}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>

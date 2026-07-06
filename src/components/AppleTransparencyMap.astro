@@ -1,0 +1,14 @@
+---
+import SourceRefs from './SourceRefs.astro';
+---
+<section class="visual-card apple-map-card">
+  <div class="visual-heading"><p class="visual-kicker">RELEASE TRANSPARENCY</p><h3>Release transparency 읽기 지도</h3><p>runtime operational logs와 release transparency는 다른 표면이다. Apple PCC의 투명성 강점은 release measurement, public binaries, Merkle log, auditor/VRE tooling에 있다.</p></div>
+  <ol class="apple-flow-list">
+    <li><span>1</span><p>PCC node는 OS와 cryptex tickets에서 Release 구조를 계산한다.</p></li>
+    <li><span>2</span><p>Apple Transparency Service는 release digest를 public append-only Merkle log에 기록한다.</p></li>
+    <li><span>3</span><p>attestation bundle은 release inclusion/consistency proof를 포함한다.</p></li>
+    <li><span>4</span><p>기기는 proof를 검증한 뒤에만 request key를 release한다.</p></li>
+    <li><span>5</span><p>연구자는 VRE tooling과 auditor API로 log/release를 독립적으로 재검토할 수 있다.</p></li>
+  </ol>
+  <SourceRefs refs={['apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34','apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:50-67','apple/wiki/sources/apple-private-cloud-compute/appendix_transparencylog.md:194-215']} />
+</section>

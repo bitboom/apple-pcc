@@ -1,0 +1,24 @@
+---
+import SourceRefs from './SourceRefs.astro';
+---
+<section class="visual-card apple-map-card" aria-label="Apple PCC system map">
+  <div class="visual-heading">
+    <p class="visual-kicker">SYSTEM MAP</p>
+    <h3>Apple PCC 핵심 엔티티 맵</h3>
+    <p>요청 라우팅, 기기 검증, PCC node, release transparency, researcher tooling을 한 장으로 묶은 읽기용 도식이다.</p>
+  </div>
+  <div class="apple-lane-grid">
+    <article><span class="lane-title">사용자 기기</span><strong>Apple device</strong><p>Apple Intelligence orchestration, anonymous token, attestation validation, DEK wrapping.</p></article>
+    <article><span class="lane-title">라우팅/권한</span><strong>TGS / third-party relay / PCC Gateway</strong><p>unlinkable authorization, OHTTP relay, node attestation prefetch and routing.</p></article>
+    <article><span class="lane-title">PCC 신뢰 경계</span><strong>PCC node / CloudBoard / TIE</strong><p>attested software release, REK, stateless request processing, runtime assets.</p></article>
+    <article><span class="lane-title">검증 표면</span><strong>Transparency log / VRE / Report</strong><p>Merkle release log, public binaries, VRE, Apple Intelligence Report.</p></article>
+  </div>
+  <ol class="apple-flow-list">
+    <li><span>1</span><p>기기가 PCC 사용을 결정하고 anonymous authorization token을 받는다.</p></li>
+    <li><span>2</span><p>요청은 third-party relay/OHTTP 경로를 통해 PCC Gateway로 간다.</p></li>
+    <li><span>3</span><p>기기는 PCC node attestation과 release transparency inclusion을 검증한다.</p></li>
+    <li><span>4</span><p>DEK는 검증된 node의 REK로만 감싸지고, PCC node가 요청을 처리한다.</p></li>
+    <li><span>5</span><p>연구자는 transparency log, binaries, VRE, source subset, device report로 일부 속성을 재검토한다.</p></li>
+  </ol>
+  <SourceRefs refs={['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33','apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:24-42','apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34','apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45']} />
+</section>

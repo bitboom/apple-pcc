@@ -1,0 +1,32 @@
+---
+import manifest from '../data/source-manifest.generated.json';
+import { sourceLabelKo } from '../lib/citations.js';
+const locale = Astro.props.locale ?? 'ko';
+const roleLabel = (role) => {
+  if (locale !== 'ko') return role;
+  if (role.includes('overview')) return '개요';
+  if (role.includes('request')) return '요청 흐름';
+  if (role.includes('transparency')) return '투명성';
+  if (role.includes('operations')) return '운영/관측성';
+  if (role.includes('source')) return '소스/도구';
+  if (role.includes('appendix')) return '부록';
+  return '핵심 근거';
+};
+const kindLabel = (kind) => ({ 'docc-json': 'DocC JSON', 'security-blog': '보안 블로그', 'blog': '블로그' })[kind] ?? kind;
+---
+<div class="evidence-grid">
+  {manifest.sources.map((source) => (
+    <article class="evidence-card">
+      <div class="pill-row">
+        <span class="pill">{roleLabel(source.role)}</span>
+        <span class="pill muted">{kindLabel(source.kind)}</span>
+        <span class="pill muted">근거 점수 {source.evidenceScore}</span>
+      </div>
+      <h3>{locale === 'ko' ? sourceLabelKo(source) : source.title}</h3>
+      <p>{source.role}</p>
+      <p>{source.date} · {source.tier}</p>
+      <p><a href={source.canonicalUrl} target="_blank" rel="noreferrer">원문 열기 ↗</a></p>
+      <p class="hash-line">검증용 해시 <code>{source.sourceSha256.slice(0, 12)}…</code></p>
+    </article>
+  ))}
+</div>

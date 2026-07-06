@@ -1,0 +1,77 @@
+export const appleLoggingChannels = [
+  {
+    id: 'metrics',
+    category: 'Metrics',
+    inside: 'CloudMetrics / cloudmetricsd',
+    boundaryControl: 'metric allowlist, allowed dimensions, valid ranges, export frequency, PrivateCloudSupport cryptex policy',
+    outside: 'Apple metrics service via OpenTelemetry Protocol',
+    caveat: 'aggregate/frequency/cardinality와 backend retention은 별도 검증 대상이다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:39-47'],
+  },
+  {
+    id: 'logs',
+    category: 'Log filtering',
+    inside: 'os_log call sites / splunkloggingd',
+    boundaryControl: 'per-log-line allowlist keyed by Mach-O image and format string; pre-approved format strings only',
+    outside: 'log collection path for approved logs',
+    caveat: 'allowlist sample과 실제 forwarded payload는 source/VRE로 더 검토해야 한다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:49-61'],
+  },
+  {
+    id: 'crash-panic',
+    category: 'Crash and panic reporting',
+    inside: 'crash reporter / splunkloggingd',
+    boundaryControl: 'partial/full redaction for process-state-dependent data; crash rate constraints',
+    outside: 'crash/panic report backend',
+    caveat: 'panic report는 PCC에서 추가 redaction이 없다고 설명되므로 별도 위험 검토가 필요하다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:63-85'],
+  },
+  {
+    id: 'remote-diagnostics',
+    category: 'Remote diagnostics',
+    inside: 'CloudRemoteDiagnostics / cloudremotediagd',
+    boundaryControl: 'specific interfaces, no helper processes, paired BMC, rate limit on stackshot-like side-channel surface',
+    outside: 'BMC / remote diagnostics operator path',
+    caveat: 'command surface, audit trail, operator approval path는 source와 VRE 실험으로 더 좁혀야 한다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:87-102'],
+  },
+  {
+    id: 'security-events',
+    category: 'Security events',
+    inside: 'securitymonitorlited / EndpointSecurity metadata',
+    boundaryControl: 'selected event types, metadata focus, PCCFrontend-enforced exportable event set',
+    outside: 'remote event-collection service for aggregate security analysis',
+    caveat: 'event-loss telemetry와 event schema sample은 독립 검증 backlog로 남긴다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:110-126'],
+  },
+  {
+    id: 'research-vre',
+    category: 'VRE diagnostic replay',
+    inside: 'VRE-configured PCC node',
+    boundaryControl: 'research configuration, local collector, not automatically production equivalence',
+    outside: 'local OpenTelemetry/Splunk collector in research setup',
+    caveat: 'VRE output은 production policy 이해에 유용하지만 production telemetry sample 자체는 아니다.',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45', 'apple/wiki/sources/apple-private-cloud-compute/attacks.md:166-177'],
+  },
+];
+
+export const appleLoggingThreats = [
+  {
+    risk: 'Observability data accidentally includes user data',
+    control: 'centralized export points, allowlists, source-inspectable filtering policy',
+    remainingQuestion: 'policy diff, forwarded sample payload, backend access control',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:22-26', 'apple/wiki/sources/apple-private-cloud-compute/attacks.md:26-28'],
+  },
+  {
+    risk: 'Diagnostics become side channel',
+    control: 'specific diagnostic functions and rate limits',
+    remainingQuestion: 'effective bandwidth and operator workflow',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/management.md:87-99'],
+  },
+  {
+    risk: 'Source/VRE overclaim',
+    control: 'label VRE/source as analysis aids',
+    remainingQuestion: 'production equivalence and reproducible build gap',
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/attacks.md:166-177'],
+  },
+];

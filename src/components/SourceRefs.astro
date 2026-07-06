@@ -1,0 +1,13 @@
+---
+import { resolveCitationRefs } from '../lib/citations.js';
+const rawRefs = Astro.props.refs ?? [];
+const locale = Astro.props.locale ?? 'ko';
+const citations = resolveCitationRefs(rawRefs, { locale });
+---
+<div class="ref-list">
+  {citations.map((citation) => (
+    <a class="source-ref" href={citation.canonicalUrl} target="_blank" rel="noreferrer">
+      {citation.label} ↗
+    </a>
+  ))}
+</div>

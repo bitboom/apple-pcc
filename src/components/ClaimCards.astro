@@ -1,0 +1,76 @@
+---
+import claimsData from '../data/claims.generated.json';
+import SourceRefs from './SourceRefs.astro';
+const rawIds = Astro.props.ids ?? [];
+const locale = Astro.props.locale ?? 'en';
+const ids = Array.isArray(rawIds)
+  ? rawIds
+  : String(rawIds).split('|').map((id) => id.trim()).filter(Boolean);
+const claims = ids.length ? claimsData.claims.filter((claim) => ids.includes(claim.id)) : claimsData.claims;
+const ko = {
+  'summary-purpose': {
+    label: '목적',
+    claim: 'Private Processing은 WhatsApp 사용자가 일부 AI 기능을 선택적으로 호출할 때, 메시지 내용이 일반 Meta/WhatsApp 서버 경로에 노출되지 않도록 설계된 기밀 처리 구조다.',
+  },
+  'core-principles': {
+    label: '설계 원칙',
+    claim: '공개 문서는 선택 가능성, 투명성, 사용자 통제, 기밀 처리, 검증 가능한 실행, 비표적성, 요청 단위 처리를 주요 원칙으로 제시한다.',
+  },
+  'session-flow': {
+    label: '요청 흐름',
+    claim: '요청은 익명 자격 증명, 제3자 키 구성, OHTTP 릴레이, RA-TLS 원격 증명, 암호화된 요청 전달, CVM 내부 처리, 암호화된 응답 반환으로 이어진다.',
+  },
+  'trust-boundary': {
+    label: '신뢰 경계',
+    claim: '보호 경계는 AMD SEV-SNP와 NVIDIA Confidential Computing을 쓰는 TEE/CVM으로 설명된다. Meta는 CPU와 GPU 경로 모두에서 데이터 사용 중 보호와 증명을 다룬다.',
+  },
+  'attestation': {
+    label: '원격 증명',
+    claim: 'RA-TLS는 클라이언트가 데이터를 보내기 전에 CVM의 진위, 구성, 실행 중인 소프트웨어 스택을 확인하기 위한 절차다.',
+  },
+  'transparency-log': {
+    label: '산출물 투명성',
+    claim: '보안 관련 산출물은 Cloudflare와 함께 운영하는 제3자 append-only 로그에 기록되고, 산출물 증명은 원격 증명과 정책 검증에 포함된다.',
+  },
+  'non-targetability': {
+    label: '비표적성',
+    claim: '익명 자격 증명과 제3자 OHTTP 릴레이는 요청자를 식별하기 어렵게 만들고, 특정 사용자를 특정 CVM으로 보내는 공격을 줄이기 위한 장치다.',
+  },
+  'statelessness': {
+    label: '요청 단위 처리',
+    claim: '오케스트레이터와 예측기는 상태를 저장하지 않는 구성으로 설명된다. 요청 본문 데이터베이스와 장기 저장을 두지 않고, 계산과 캐시는 요청 단위로 끝난다.',
+  },
+  'logging': {
+    label: '관측성과 로그 제한',
+    claim: '운영 로그는 명시된 export 경로, 허용 목록 기반 로그 패턴, 증명된 필터링 규칙으로 제한된다고 설명된다. CVM의 OS 로그 export는 허용되지 않는다.',
+  },
+  'threat-model': {
+    label: '위협 모델',
+    claim: '문서는 내부자, 제3자와 공급망 참여자, 악성 사용자, 권한 있는 호스트, 원격 증명 공격, 표적 라우팅, 투명성 우회 시도를 위협으로 다룬다.',
+  },
+  'in-app-reports': {
+    label: '사용자용 감사 표면',
+    claim: '사용자는 요청 데이터, 처리된 내용, 응답, 원격 증명 정보, CVM 투명성 정보, Cloudflare 서명, namespace, timestamp, epoch를 담은 보고서를 기록하거나 내보낼 수 있다고 설명된다.',
+  },
+  'user-control-application': {
+    label: '제품 수준 사용자 통제',
+    claim: 'Advanced Chat Privacy는 콘텐츠가 WhatsApp 문맥 밖으로 나가는 것을 제한하는 설정으로 소개되고, Incognito Chat은 Private Processing을 적용한 제품 사례로 제시된다.',
+  },
+};
+function display(claim) {
+  if (locale === 'ko' && ko[claim.id]) return ko[claim.id];
+  return claim;
+}
+---
+<div class="claim-grid">
+  {claims.map((claim) => {
+    const shown = display(claim);
+    return (
+      <article class="claim-card">
+        <strong>{shown.label}</strong>
+        <p>{shown.claim}</p>
+        <SourceRefs refs={claim.sourceRefs} />
+      </article>
+    );
+  })}
+</div>

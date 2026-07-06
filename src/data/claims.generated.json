@@ -1,0 +1,221 @@
+{
+  "claims": [
+    {
+      "id": "apple-pcc-core-requirements",
+      "claim": "Apple PCC는 stateless computation, enforceable guarantees, no privileged runtime access, non-targetability, verifiable transparency를 핵심 요구사항으로 제시한다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/private-cloud-compute.md:34-38",
+        "apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-54"
+      ]
+    },
+    {
+      "id": "apple-pcc-device-root",
+      "claim": "PCC 요청의 보안 정책 루트는 사용자 기기이며, 기기는 PCC 노드의 attestation bundle을 검증한 뒤 요청 키를 감싼다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33",
+        "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:24-42"
+      ]
+    },
+    {
+      "id": "apple-pcc-anonymous-routing",
+      "claim": "PCC는 anonymous access token, third-party relay, OHTTP/HPKE 계열 전송으로 요청자 식별과 라우팅 표적화를 줄이려 한다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76",
+        "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116",
+        "apple/wiki/sources/apple-private-cloud-compute/attacks.md:115-119"
+      ]
+    },
+    {
+      "id": "apple-pcc-release-transparency",
+      "claim": "기기는 runtime measurements가 public append-only Merkle transparency log에 포함된 release와 맞을 때만 PCC 노드를 신뢰하도록 설명된다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34",
+        "apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:50-54",
+        "apple/wiki/sources/apple-private-cloud-compute/appendix_transparencylog.md:194-215"
+      ]
+    },
+    {
+      "id": "apple-pcc-stateless-boundary",
+      "claim": "PCC는 요청 처리 후 사용자 데이터가 남지 않도록 stateless 처리와 ephemeral/recycled execution boundary를 핵심 요구로 둔다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-30",
+        "apple/wiki/sources/apple-private-cloud-compute/statelessandenforcable.md:22-42"
+      ]
+    },
+    {
+      "id": "apple-pcc-no-privileged-runtime",
+      "claim": "PCC 노드는 원격 shell, interactive debugging, 일반 목적 관측 도구를 배제하고 purpose-built operational interfaces로 대체한다고 설명된다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:28-35"
+      ]
+    },
+    {
+      "id": "apple-pcc-observability-egress",
+      "claim": "운영 관측성은 CloudMetrics, splunkloggingd, CloudRemoteDiagnostics, security events 등 제한된 export point와 allowlist/filtering으로 다뤄진다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:22-26",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:110-126"
+      ]
+    },
+    {
+      "id": "apple-pcc-vre-source-caveat",
+      "claim": "VRE와 공개 source code는 연구자 분석을 강하게 돕지만, 공개 source가 production binary의 reproducible-build proof를 제공한다는 뜻은 아니다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/sourcecode.md:22-29",
+        "apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45",
+        "apple/wiki/sources/apple-private-cloud-compute/attacks.md:166-177"
+      ]
+    },
+    {
+      "id": "apple-pcc-device-report",
+      "claim": "Apple Intelligence Report는 기기가 DEK를 release한 PCC 노드의 attestation bundle을 사용자가 내보내고 검증할 수 있는 user-facing evidence surface다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:89-91",
+        "apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37"
+      ]
+    },
+    {
+      "id": "apple-pcc-runtime-config-caveat",
+      "claim": "runtime-configurable properties와 cloud assets는 attested state 자체가 아니므로, 보안/개인정보 속성을 바꾸지 못해야 하는 untrusted input으로 다뤄진다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/runtimeconfigassets.md:22-28",
+        "apple/wiki/sources/apple-private-cloud-compute/runtimeconfigassets.md:40-48"
+      ]
+    }
+  ],
+  "diagram": {
+    "nodes": [
+      {
+        "id": "device",
+        "label": "Apple device / Apple Intelligence orchestration",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33"
+        ]
+      },
+      {
+        "id": "token-service",
+        "label": "Token Granting Service / anonymous tokens",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76"
+        ]
+      },
+      {
+        "id": "third-party-relay",
+        "label": "Third-party relay / OHTTP routing",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116"
+        ]
+      },
+      {
+        "id": "pcc-gateway",
+        "label": "PCC Gateway / attestation set",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:28-42"
+        ]
+      },
+      {
+        "id": "pcc-node",
+        "label": "PCC node / CloudBoard / TIE",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:22-42",
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:43-47"
+        ]
+      },
+      {
+        "id": "transparency-log",
+        "label": "Apple Transparency Service / Merkle log",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34",
+          "apple/wiki/sources/apple-private-cloud-compute/appendix_transparencylog.md:194-215"
+        ]
+      },
+      {
+        "id": "observability",
+        "label": "Restricted observability exports",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99"
+        ]
+      },
+      {
+        "id": "researcher",
+        "label": "VRE / public binaries / source analysis",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/verifiabletransparency.md:28-34",
+          "apple/wiki/sources/apple-private-cloud-compute/attacks.md:166-177"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "device",
+        "to": "token-service",
+        "label": "anonymous authorization",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76"
+        ]
+      },
+      {
+        "from": "device",
+        "to": "third-party-relay",
+        "label": "request transport via relay",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116"
+        ]
+      },
+      {
+        "from": "third-party-relay",
+        "to": "pcc-gateway",
+        "label": "concealed source IP",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116"
+        ]
+      },
+      {
+        "from": "pcc-gateway",
+        "to": "device",
+        "label": "prefetched attestations",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:28-42"
+        ]
+      },
+      {
+        "from": "device",
+        "to": "pcc-node",
+        "label": "DEK wrapped to attested REK",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:32-42"
+        ]
+      },
+      {
+        "from": "pcc-node",
+        "to": "transparency-log",
+        "label": "release inclusion proofs",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:50-54"
+        ]
+      },
+      {
+        "from": "pcc-node",
+        "to": "observability",
+        "label": "allowlisted telemetry/logs/diagnostics",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99"
+        ]
+      },
+      {
+        "from": "researcher",
+        "to": "transparency-log",
+        "label": "audit log and releases",
+        "sourceRefs": [
+          "apple/wiki/sources/apple-private-cloud-compute/appendix_transparencylog.md:194-215",
+          "apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45"
+        ]
+      }
+    ]
+  }
+}

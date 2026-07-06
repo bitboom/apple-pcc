@@ -1,0 +1,17 @@
+---
+import { appleClaimReviewRows } from '../data/apple-claim-review.js';
+import SourceRefs from './SourceRefs.astro';
+---
+<section class="visual-card">
+  <div class="visual-heading"><p class="visual-kicker">CLAIM REVIEW MATRIX</p><h3>핵심 주장, 근거 강도, 남는 질문</h3><p>Apple 문서가 직접 말하는 것과 atlas가 조심해서 해석하는 것을 분리한다.</p></div>
+  <div class="matrix-list">
+    {appleClaimReviewRows.map((row) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill">{row.strength}</span><span class="pill muted">{row.comparisonAxis}</span></div>
+        <h4>{row.claim}</h4>
+        <p><strong>주의:</strong> {row.caveat}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import { appleClientTrustRows } from '../data/apple-client-trust.js';
+import SourceRefs from './SourceRefs.astro';
+---
+<section class="visual-card">
+  <div class="visual-heading"><p class="visual-kicker">DEVICE TRUST MATRIX</p><h3>Apple device가 신뢰하거나 직접 확인하는 것</h3><p>기기가 직접 검증하는 항목, 설계상 신뢰 전제, 사용자/연구자용 증거 표면을 분리한다.</p></div>
+  <div class="matrix-list">
+    {appleClientTrustRows.map((row) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill">{row.evidenceType}</span></div>
+        <h4>{row.trust}</h4>
+        <p>{row.whatDeviceChecks}</p>
+        <p><strong>남는 질문:</strong> {row.remainingQuestion}</p>
+        <SourceRefs refs={row.refs} />
+      </article>
+    ))}
+  </div>
+</section>

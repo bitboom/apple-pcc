@@ -1,0 +1,47 @@
+---
+title: 기술 부록
+sidebar:
+  label: 기술 부록
+---
+
+import AppleSystemMap from '../../../../components/AppleSystemMap.astro';
+import AppleClientTrustMatrix from '../../../../components/AppleClientTrustMatrix.astro';
+import AppleClaimReviewMatrix from '../../../../components/AppleClaimReviewMatrix.astro';
+import AppleLoggingEgressMap from '../../../../components/AppleLoggingEgressMap.astro';
+import AppleTransparencyMap from '../../../../components/AppleTransparencyMap.astro';
+import ClaimCards from '../../../../components/ClaimCards.astro';
+
+이 부록은 [백서 본문](../whitepaper/)의 흐름을 끊지 않기 위해 뒤로 보낸 검토용 표면이다.
+
+## 상세 시스템 맵
+
+<AppleSystemMap />
+
+## 근거가 연결된 주장 카드
+
+<ClaimCards locale="ko" />
+
+## Claim review matrix
+
+<AppleClaimReviewMatrix />
+
+## Client/device trust matrix
+
+<AppleClientTrustMatrix />
+
+## Logging / telemetry egress map
+
+<AppleLoggingEgressMap />
+
+## Release transparency map
+
+<AppleTransparencyMap />
+
+## 데이터 모델
+
+- `src/data/source-manifest.generated.json`: Apple PCC seed source catalog
+- `src/data/claims.generated.json`: source-backed claims and diagram records
+- `src/data/apple-claim-review.js`: claim review matrix
+- `src/data/apple-client-trust.js`: device trust matrix
+- `src/data/apple-logging.js`: logging/telemetry/diagnostics egress model
+- `src/data/apple-visuals.js`: request/security visual seeds
