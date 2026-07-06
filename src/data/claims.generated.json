@@ -58,12 +58,15 @@
     },
     {
       "id": "apple-pcc-observability-egress",
-      "claim": "운영 관측성은 CloudMetrics, splunkloggingd, CloudRemoteDiagnostics, security events 등 제한된 export point와 allowlist/filtering으로 다뤄진다.",
+      "claim": "운영 관측성은 CloudMetrics/devicemetricsd, splunkloggingd, CloudRemoteDiagnostics, service health, security events, denaliSE metrics 등으로 분리된 export/management point와 allowlist/filtering/redaction/rate-limit로 다뤄진다.",
       "sourceRefs": [
+        "apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28",
         "apple/wiki/sources/apple-private-cloud-compute/management.md:22-26",
-        "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
-        "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99",
-        "apple/wiki/sources/apple-private-cloud-compute/management.md:110-126"
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:39-61",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:63-85",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:87-108",
+        "apple/wiki/sources/apple-private-cloud-compute/management.md:110-138",
+        "apple/wiki/sources/apple-private-cloud-compute/softwarelayering.md:145-154"
       ],
       "label": "관측성과 egress 제한"
     },
@@ -154,8 +157,9 @@
         "id": "observability",
         "label": "Restricted observability exports",
         "sourceRefs": [
-          "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
-          "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99"
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:39-61",
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:87-126",
+          "apple/wiki/sources/apple-private-cloud-compute/softwarelayering.md:145-154"
         ]
       },
       {
@@ -219,10 +223,11 @@
       {
         "from": "pcc-node",
         "to": "observability",
-        "label": "allowlisted telemetry/logs/diagnostics",
+        "label": "allowlisted telemetry/logs/diagnostics/events",
         "sourceRefs": [
-          "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
-          "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99"
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:39-61",
+          "apple/wiki/sources/apple-private-cloud-compute/management.md:87-126",
+          "apple/wiki/sources/apple-private-cloud-compute/vreinteraction.md:140-249"
         ]
       },
       {

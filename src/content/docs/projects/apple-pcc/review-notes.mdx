@@ -27,7 +27,8 @@ sidebar:
 - 완료: `release-transparency-anatomy`, `attestation-bundle-anatomy`, `apple-intelligence-report-anatomy`는 release evidence, request attestation, user-facing report를 분리한다.
 - 완료: `vre-source-matrix`는 source/VRE를 analysis aid로 제한하고 2026 Google Cloud/NVIDIA 확장은 scope-qualified caveat로 표시한다.
 - 완료: `threat-control-map`은 non-targetability, logging/ops egress, runtime config/assets, source/VRE overclaim risk를 backlog 질문과 연결한다.
-- 유지: `logging-telemetry-egress-map`과 `release-transparency-map`은 stable anchor로 appendix에서 직접 링크한다.
+- 강화: `logging-telemetry-egress-map`은 CloudMetrics/devicemetricsd, splunkloggingd, crash/panic, CloudRemoteDiagnostics, systemservicemonitord, securitymonitorlited, denaliSE, VRE collector를 분리해 source-backed deep dive로 확장했다.
+- 유지: `release-transparency-map`은 stable anchor로 appendix에서 직접 링크한다.
 
 ## 독립 검증 backlog
 
@@ -35,8 +36,10 @@ sidebar:
 | --- | --- | --- |
 | transparency log auditor API로 release inclusion/consistency를 재현할 수 있는가 | release transparency | VRE `pccvre release` output, log leaf sample, proof verification transcript |
 | Apple Intelligence Report의 attestation bundle을 실제 export/sample로 검증할 수 있는가 | user-facing evidence | report sample, pccvre attestation verify transcript |
-| splunkloggingd allowlist와 CloudMetrics policy를 source에서 추적할 수 있는가 | logging egress | `AuditTable.swift`, `MetricsFilter.swift`, policy/cryptex file reference |
-| VRE diagnostic forwarding과 production diagnostic egress의 차이를 명확히 분리했는가 | VRE vs production | VRE config sample, production docs/source cross-check |
+| splunkloggingd allowlist와 CloudMetrics policy를 source에서 추적할 수 있는가 | logging egress | `AuditTable.swift`, `MetricsFilter.swift`, policy/cryptex file reference, emitted sample diff |
+| panic report가 PCC에서 추가 redaction 없이 전달된다는 설명의 privacy 영향은 무엇인가 | panic egress | panic payload sample, backend retention, incident review policy |
+| systemservicemonitord/denaliSE health metrics와 user-data boundary가 실제 운영에서 어떻게 분리되는가 | service health / firewall metrics | health schema, Denali policy diff, operator ACL, dashboard retention |
+| VRE diagnostic forwarding과 production diagnostic egress의 차이를 명확히 분리했는가 | VRE vs production | VRE config sample, customer secure policy behavior, production docs/source cross-check |
 | 공개 source가 production binaries와 reproducible-build로 연결되지 않는 한계를 충분히 드러냈는가 | source caveat | attacks/sourcecode lines, binary measurement workflow |
 | runtime config/assets가 보안 속성을 바꾸지 않는다는 제약을 어떻게 검증할 수 있는가 | runtime config | CloudBoardPreferences usage, entitlement scan, asset metadata samples |
 | backend retention/operator ACL/incident workflow는 공개 근거가 있는가 | operations | Apple docs, independent audit, policy disclosure |

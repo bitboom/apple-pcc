@@ -67,7 +67,9 @@ Apple 문서는 accidental disclosure, external compromise, physical/internal ac
 
 ## PCC logging, telemetry, diagnostics egress
 
-Apple PCC도 “운영 관측성이 없다”고 말하지 않는다. 대규모 서비스에는 metrics, logs, crash/panic reports, remote diagnostics, security events가 필요하다. Apple의 주장은 general-purpose shell/debugging/logging을 제거하고, CloudMetrics, splunkloggingd, CloudRemoteDiagnostics 같은 제한된 export point와 allowlist/filtering/rate limit/policy transparency로 user data exposure를 줄인다는 쪽에 가깝다.
+Apple PCC도 “운영 관측성이 없다”고 말하지 않는다. 대규모 서비스에는 metrics, logs, crash reports, panic reports, remote diagnostics, service health, security events, firewall health metrics가 필요하다. Apple의 주장은 general-purpose shell/debugging/logging을 제거하고, CloudMetrics/devicemetricsd, splunkloggingd, CloudRemoteDiagnostics, systemservicemonitord, securitymonitorlited, denaliSE 같은 제한된 export/management point와 allowlist/filtering/redaction/rate limit/policy transparency로 user data exposure를 줄인다는 쪽에 가깝다. 특히 panic report는 PCC에서 추가 redaction이 없다고 설명되므로 별도 high-caution egress로 읽는다.
+
+<WhitepaperSourceNote refs="apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28|apple/wiki/sources/apple-private-cloud-compute/management.md:39-61|apple/wiki/sources/apple-private-cloud-compute/management.md:63-85|apple/wiki/sources/apple-private-cloud-compute/management.md:87-138|apple/wiki/sources/apple-private-cloud-compute/softwarelayering.md:145-154" />
 
 <AppleLoggingEgressMap />
 
@@ -89,9 +91,9 @@ VRE는 PCC software stack을 Apple silicon Mac에서 boot하고 연구할 수 �
 
 ## 남는 질문
 
-공개 문서만으로는 backend observability retention, operator ACL, incident workflow, exact production telemetry sample, runtime asset governance, Apple silicon/SEP provisioning trust를 완전히 확인하기 어렵다. 또한 Apple Intelligence Report는 요청에 사용된 attestation evidence를 보여주지만, logging backend policy의 증명은 아니다.
+공개 문서만으로는 backend observability retention, operator ACL, incident workflow, exact production telemetry sample, panic payload, Denali/control-plane metric fields, runtime asset governance, Apple silicon/SEP provisioning trust를 완전히 확인하기 어렵다. 또한 Apple Intelligence Report는 요청에 사용된 attestation evidence를 보여주지만, logging backend policy의 증명은 아니다. VRE diagnostic logging은 강한 research replay surface지만 production telemetry sample과 동일시하지 않는다.
 
-<WhitepaperSourceNote title="남는 질문 근거" refs="apple/wiki/sources/apple-private-cloud-compute/management.md:39-57|apple/wiki/sources/apple-private-cloud-compute/management.md:87-126|apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37" />
+<WhitepaperSourceNote title="남는 질문 근거" refs="apple/wiki/sources/apple-private-cloud-compute/management.md:39-61|apple/wiki/sources/apple-private-cloud-compute/management.md:63-85|apple/wiki/sources/apple-private-cloud-compute/management.md:87-138|apple/wiki/sources/apple-private-cloud-compute/vreinteraction.md:140-249|apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37" />
 
 부록의 [threat/control map](../technical-appendix/#threat-control-map)은 이 남는 질문을 non-targetability, observability egress, runtime config/assets, source/VRE caveat로 다시 나눈다.
 

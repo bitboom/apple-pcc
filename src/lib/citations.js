@@ -15,6 +15,8 @@ const labelsKo = {
   'apple-private-cloud-compute-runtimeconfigassets': 'Apple, Runtime configuration and assets',
   'apple-private-cloud-compute-releasetransparency': 'Apple, Release transparency',
   'apple-private-cloud-compute-management': 'Apple, Management & Operations',
+  'apple-private-cloud-compute-softwarelayering': 'Apple, Software Layering',
+  'apple-private-cloud-compute-vreinteraction': 'Apple, VRE interaction',
   'apple-private-cloud-compute-attacks': 'Apple, Anticipating attacks',
   'apple-private-cloud-compute-sourcecode': 'Apple, PCC source code',
   'apple-private-cloud-compute-virtualresearchenvironment': 'Apple, PCC VRE',

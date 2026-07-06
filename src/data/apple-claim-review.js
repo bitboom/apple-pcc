@@ -33,11 +33,11 @@ export const appleClaimReviewRows = [
   },
   {
     id: 'observability',
-    claim: 'PCC는 일반-purpose logging/observability 대신 CloudMetrics, splunkloggingd, CloudRemoteDiagnostics, security events 같은 제한된 export point를 둔다.',
-    strength: 'Management & Operations에 구체 설명',
-    caveat: 'backend retention, operator ACL, 실제 production sample payload는 공개 문서만으로 충분히 닫히지 않는다.',
+    claim: 'PCC는 general-purpose logging/observability 대신 CloudMetrics/devicemetricsd, splunkloggingd, CloudRemoteDiagnostics, service health, security events, firewall health metrics로 나뉜 제한 표면을 둔다.',
+    strength: 'Management & Operations와 source-code links에 구체 설명',
+    caveat: 'panic report는 PCC 추가 redaction이 없다고 설명되며, backend retention, operator ACL, incident workflow, exact production payload sample은 공개 문서만으로 충분히 닫히지 않는다.',
     comparisonAxis: 'logging / telemetry / diagnostics egress',
-    refs: ['apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28', 'apple/wiki/sources/apple-private-cloud-compute/management.md:39-57', 'apple/wiki/sources/apple-private-cloud-compute/management.md:87-99', 'apple/wiki/sources/apple-private-cloud-compute/management.md:110-126'],
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28', 'apple/wiki/sources/apple-private-cloud-compute/management.md:39-61', 'apple/wiki/sources/apple-private-cloud-compute/management.md:63-85', 'apple/wiki/sources/apple-private-cloud-compute/management.md:87-108', 'apple/wiki/sources/apple-private-cloud-compute/management.md:110-138', 'apple/wiki/sources/apple-private-cloud-compute/softwarelayering.md:145-154', 'apple/wiki/sources/apple-private-cloud-compute/vreinteraction.md:140-249'],
   },
   {
     id: 'runtime-config-assets',

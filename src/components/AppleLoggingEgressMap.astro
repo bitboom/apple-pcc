@@ -1,22 +1,42 @@
 ---
-import { appleLoggingChannels, appleLoggingThreats } from '../data/apple-logging.js';
+import { appleLoggingBoundaryNotes, appleLoggingChannels, appleLoggingThreats } from '../data/apple-logging.js';
 import SourceRefs from './SourceRefs.astro';
 ---
 <section id="logging-telemetry-egress-map" class="visual-card apple-map-card" aria-label="Apple PCC logging and telemetry egress map">
-  <div class="visual-heading"><p class="visual-kicker">LOGGING / TELEMETRY EGRESS</p><h3>PCC logging, telemetry, diagnostics egress map</h3><p>Apple PCC는 “로그가 전혀 없다”가 아니라 general-purpose access를 배제하고 제한된 export point와 policy-covered filtering으로 관측성을 다룬다고 읽어야 한다.</p></div>
+  <div class="visual-heading"><p class="visual-kicker">LOGGING / TELEMETRY EGRESS</p><h3>PCC logging, telemetry, diagnostics deep dive</h3><p>Apple PCC는 “로그가 전혀 없다”가 아니라 general-purpose access를 배제하고 제한된 export point와 policy-covered filtering으로 관측성을 다룬다고 읽어야 한다.</p></div>
+  <div class="matrix-list compact">
+    {appleLoggingBoundaryNotes.map((note) => (
+      <article class="matrix-card">
+        <div class="pill-row"><span class="pill context">{note.id}</span></div>
+        <h4>{note.title}</h4>
+        <p>{note.summary}</p>
+        <p><strong>경계:</strong> {note.caveat}</p>
+        <SourceRefs refs={note.refs} />
+      </article>
+    ))}
+  </div>
   <div class="apple-lane-grid three">
-    <article><span class="lane-title">PCC node 내부</span><strong>os_log, CloudMetrics, cloudremotediagd</strong><p>PCC apps, CloudBoard, TIE, device metrics, crash/panic/security event producers.</p></article>
-    <article><span class="lane-title">경계 통제</span><strong>allowlist, redaction, rate limit, cryptex policy</strong><p>metric dimension/range filtering, log format allowlist, diagnostic function restriction.</p></article>
-    <article><span class="lane-title">외부/인접 표면</span><strong>Apple metrics/log/event services, BMC, VRE collector</strong><p>운영 backend와 연구용 local collector는 분리해서 읽는다.</p></article>
+    <article><span class="lane-title">PCC node 내부</span><strong>CloudMetrics, os_log, crash/panic, cloudremotediagd, securitymonitorlited</strong><p>CloudBoard/TIE, devicemetricsd, service health, firewall health까지 운영 표면을 분리한다.</p></article>
+    <article><span class="lane-title">경계 통제</span><strong>allowlist, redaction, rate limit, entitlement, cryptex policy</strong><p>metric dimension/range filtering, log format allowlist, panic caveat, stackshot limit, metadata-only security events.</p></article>
+    <article><span class="lane-title">외부/인접 표면</span><strong>Apple metrics/log/event services, BMC, Denali, VRE collector</strong><p>운영 backend, in-chassis BMC path, research local collector는 같은 증거로 취급하지 않는다.</p></article>
   </div>
   <div class="matrix-list compact">
     {appleLoggingChannels.map((row) => (
       <article class="matrix-card">
+        <div class="pill-row"><span class="pill">{row.id}</span></div>
         <h4>{row.category}</h4>
         <p><strong>내부:</strong> {row.inside}</p>
         <p><strong>경계 통제:</strong> {row.boundaryControl}</p>
         <p><strong>외부:</strong> {row.outside}</p>
+        <p><strong>검토 표면:</strong> {row.auditSurface}</p>
         <p><strong>주의:</strong> {row.caveat}</p>
+        {row.sourceLinks?.length ? (
+          <div class="ref-list source-code-list">
+            {row.sourceLinks.map((source) => (
+              <a class="source-ref" href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>
+            ))}
+          </div>
+        ) : null}
         <SourceRefs refs={row.refs} />
       </article>
     ))}
