@@ -13,7 +13,7 @@ export const appleClaimReviewRows = [
     strength: '요청 흐름으로 설명됨',
     caveat: 'rough region, routing metadata, pipelineParameters처럼 encrypted payload 밖에 남는 최소 정보는 별도 검토 대상이다.',
     comparisonAxis: 'request routing / anonymity',
-    refs: ['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116'],
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:80-95', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116', 'apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:40-51', 'apple/wiki/sources/apple-private-cloud-compute/attacks.md:121-126'],
   },
   {
     id: 'client-attestation',

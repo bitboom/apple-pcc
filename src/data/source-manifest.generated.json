@@ -4,7 +4,7 @@
   "pccRefCommit": "4baf997",
   "vendor": "apple",
   "product": "private-cloud-compute",
-  "sourceCount": 18,
+  "sourceCount": 19,
   "sources": [
     {
       "id": "apple-pcc-blog-new-frontier-2024-06",
@@ -13,7 +13,7 @@
       "kind": "security-blog",
       "tier": "official-primary",
       "evidenceScore": 100,
-      "date": "2026-06-29",
+      "date": "2024-06-10",
       "canonicalUrl": "https://security.apple.com/blog/private-cloud-compute/",
       "machineUrl": null,
       "renderTarget": "apple/wiki/sources/apple-official-blog/private-cloud-compute.md",
@@ -239,6 +239,19 @@
       "machineUrl": "https://security.apple.com/data/documentation/private-cloud-compute/appendix_attestationbundle.json",
       "renderTarget": "apple/wiki/sources/apple-private-cloud-compute/appendix_attestationbundle.md",
       "sourceSha256": "88b430fc2244141dbc4ce50c50fb3c081ffcd7f9199058ba1d950903174dc78b"
+    },
+    {
+      "id": "apple-pcc-blog-expanding-pcc",
+      "title": "Expanding Private Cloud Compute",
+      "role": "current-scope expansion note",
+      "kind": "security-blog",
+      "tier": "official-primary",
+      "evidenceScore": 100,
+      "date": "2026-06-08",
+      "canonicalUrl": "https://security.apple.com/blog/expanding-pcc/",
+      "machineUrl": null,
+      "renderTarget": "apple/wiki/sources/apple-official-blog/expanding-pcc.md",
+      "sourceSha256": "8b591d5774c0c0427bf9aaf5158b24851164825cf1b7fb1fc7865ca365dc0d01"
     }
   ]
 }

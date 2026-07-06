@@ -59,7 +59,7 @@ const ko = {
 };
 function display(claim) {
   if (locale === 'ko' && ko[claim.id]) return ko[claim.id];
-  return claim;
+  return { label: claim.label ?? claim.id, claim: claim.claim };
 }
 ---
 <div class="claim-grid">

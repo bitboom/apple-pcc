@@ -6,7 +6,8 @@
       "sourceRefs": [
         "apple/wiki/sources/apple-private-cloud-compute/private-cloud-compute.md:34-38",
         "apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-54"
-      ]
+      ],
+      "label": "핵심 요구사항"
     },
     {
       "id": "apple-pcc-device-root",
@@ -14,7 +15,8 @@
       "sourceRefs": [
         "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33",
         "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:24-42"
-      ]
+      ],
+      "label": "기기 중심 검증"
     },
     {
       "id": "apple-pcc-anonymous-routing",
@@ -23,7 +25,8 @@
         "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76",
         "apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116",
         "apple/wiki/sources/apple-private-cloud-compute/attacks.md:115-119"
-      ]
+      ],
+      "label": "익명 라우팅"
     },
     {
       "id": "apple-pcc-release-transparency",
@@ -32,7 +35,8 @@
         "apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34",
         "apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:50-54",
         "apple/wiki/sources/apple-private-cloud-compute/appendix_transparencylog.md:194-215"
-      ]
+      ],
+      "label": "Release transparency"
     },
     {
       "id": "apple-pcc-stateless-boundary",
@@ -40,7 +44,8 @@
       "sourceRefs": [
         "apple/wiki/sources/apple-private-cloud-compute/corerequirements.md:24-30",
         "apple/wiki/sources/apple-private-cloud-compute/statelessandenforcable.md:22-42"
-      ]
+      ],
+      "label": "Stateless 처리 경계"
     },
     {
       "id": "apple-pcc-no-privileged-runtime",
@@ -48,7 +53,8 @@
       "sourceRefs": [
         "apple/wiki/sources/apple-private-cloud-compute/noprivilegedaccess.md:22-28",
         "apple/wiki/sources/apple-private-cloud-compute/management.md:28-35"
-      ]
+      ],
+      "label": "No privileged runtime access"
     },
     {
       "id": "apple-pcc-observability-egress",
@@ -58,7 +64,8 @@
         "apple/wiki/sources/apple-private-cloud-compute/management.md:39-57",
         "apple/wiki/sources/apple-private-cloud-compute/management.md:87-99",
         "apple/wiki/sources/apple-private-cloud-compute/management.md:110-126"
-      ]
+      ],
+      "label": "관측성과 egress 제한"
     },
     {
       "id": "apple-pcc-vre-source-caveat",
@@ -67,7 +74,8 @@
         "apple/wiki/sources/apple-private-cloud-compute/sourcecode.md:22-29",
         "apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45",
         "apple/wiki/sources/apple-private-cloud-compute/attacks.md:166-177"
-      ]
+      ],
+      "label": "VRE/source caveat"
     },
     {
       "id": "apple-pcc-device-report",
@@ -75,7 +83,8 @@
       "sourceRefs": [
         "apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:89-91",
         "apple/wiki/sources/apple-private-cloud-compute/appendix_appleintelligencereport.md:22-37"
-      ]
+      ],
+      "label": "Apple Intelligence Report"
     },
     {
       "id": "apple-pcc-runtime-config-caveat",
@@ -83,6 +92,15 @@
       "sourceRefs": [
         "apple/wiki/sources/apple-private-cloud-compute/runtimeconfigassets.md:22-28",
         "apple/wiki/sources/apple-private-cloud-compute/runtimeconfigassets.md:40-48"
+      ],
+      "label": "Runtime config caveat"
+    },
+    {
+      "id": "apple-pcc-google-cloud-expansion",
+      "label": "2026 Google Cloud/NVIDIA 확장",
+      "claim": "Apple은 2026년에 PCC를 Google Cloud/NVIDIA 기반 third-party data centers로 확장한다고 발표했으므로, Apple silicon 중심 분석은 범위 caveat와 함께 읽어야 한다.",
+      "sourceRefs": [
+        "apple/wiki/sources/apple-official-blog/expanding-pcc.md:24-38"
       ]
     }
   ],

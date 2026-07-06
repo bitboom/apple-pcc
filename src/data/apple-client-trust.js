@@ -21,7 +21,7 @@ export const appleClientTrustRows = [
     whatDeviceChecks: 'authorization은 unlinkable token으로 처리되고, 네트워크 요청은 third-party relay/OHTTP 경로를 거친다.',
     evidenceType: 'protocol design',
     remainingQuestion: 'rough region, rate limiting, anti-fraud metadata가 어떤 privacy budget을 갖는지 더 살펴봐야 한다.',
-    refs: ['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116'],
+    refs: ['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:63-76', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:80-95', 'apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116', 'apple/wiki/sources/apple-private-cloud-compute/attacks.md:121-126'],
   },
   {
     id: 'runtime-config',

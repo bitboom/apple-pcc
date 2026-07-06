@@ -2,6 +2,8 @@ import manifest from '../data/source-manifest.generated.json' with { type: 'json
 
 const labelsKo = {
   'apple-official-blog-private-cloud-compute': 'Apple Security Research, Private Cloud Compute 소개',
+  'apple-pcc-blog-new-frontier-2024-06': 'Apple Security Research, Private Cloud Compute 소개',
+  'apple-pcc-blog-expanding-pcc': 'Apple Security Research, Expanding PCC',
   'apple-private-cloud-compute-private-cloud-compute': 'Apple, PCC Security Guide 개요',
   'apple-private-cloud-compute-corerequirements': 'Apple, PCC 핵심 요구사항',
   'apple-private-cloud-compute-statelessandenforcable': 'Apple, Stateless computation',
