@@ -1,0 +1,140 @@
+---
+import SourceRefs from './SourceRefs.astro';
+---
+
+<section id="client-authentication-version-map" class="visual-card apple-map-card" aria-labelledby="client-authentication-version-map-title">
+  <div class="visual-heading">
+    <p class="visual-kicker">CLIENT AUTHENTICATION</p>
+    <h3 id="client-authentication-version-map-title">iOS 26 이하와 iOS 27+의 익명 권한 흐름</h3>
+    <p>추론 요청에 쓰는 것은 OTT다. Apple의 최신 Guide는 iOS/macOS 27부터 별도 PCC Identity Service 기능을 TGS에 통합했다고 설명하며, 아래는 원문의 엔티티와 단계 관계를 한국어로 재구성한 비교도다.</p>
+  </div>
+
+  <div class="auth-flow-legend" aria-label="인증 흐름 범례">
+    <span><i class="auth-legend-arrow"></i> 권한·토큰 발급 경로</span>
+    <span><i class="auth-legend-arrow request"></i> 각 추론 요청의 익명 권한 증명</span>
+    <span><i class="auth-legend-boundary"></i> PCC와 분리된 인증/중계 경계</span>
+  </div>
+
+  <div class="auth-flow-grid">
+    <article class="auth-flow-panel legacy">
+      <div class="auth-flow-panel-heading">
+        <span class="auth-flow-version">iOS / macOS 26 이하</span>
+        <h4>레거시: TGT를 OTT로 교환</h4>
+        <p>TGT는 PCC 사용 자격 증명이고, OTT는 요청마다 붙이는 익명 권한 증명이다.</p>
+      </div>
+      <div class="auth-svg-scroll" role="region" aria-label="iOS 26 이하 TGT와 OTT 인증 흐름" tabindex="0">
+        <svg class="auth-flow-svg" viewBox="0 0 640 390" role="img" aria-labelledby="legacy-auth-title legacy-auth-desc">
+          <title id="legacy-auth-title">iOS 26 이하의 PCC TGT와 OTT 인증 흐름</title>
+          <desc id="legacy-auth-desc">기기가 PCC Identity Service에서 TGT를 받고, TGS에서 OTT 배치를 받은 뒤, 각 PCC 요청에 OTT 하나를 붙이는 흐름이다.</desc>
+          <defs>
+            <marker id="auth-legacy-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path fill="#0f766e" d="M0,0 L0,8 L8,4 z" /></marker>
+          </defs>
+          <rect class="auth-svg-boundary" x="183" y="23" width="213" height="175" rx="18" />
+          <text class="auth-svg-boundary-label" x="201" y="48">PCC와 분리된 권한 서비스</text>
+          <rect class="auth-svg-boundary pcc" x="440" y="118" width="172" height="152" rx="18" />
+          <text class="auth-svg-boundary-label pcc" x="460" y="143">PCC 인프라</text>
+
+          <path class="auth-svg-line issue" marker-end="url(#auth-legacy-arrow)" d="M155 182 C190 182, 190 112, 225 112" />
+          <text class="auth-svg-label" x="155" y="132">① TGT 요청 · 자격 확인</text>
+          <path class="auth-svg-line issue" marker-end="url(#auth-legacy-arrow)" d="M225 145 C190 145, 190 214, 155 214" />
+          <text class="auth-svg-label" x="168" y="243">② blind-signed TGT</text>
+
+          <path class="auth-svg-line issue" marker-end="url(#auth-legacy-arrow)" d="M155 226 C196 226, 195 300, 225 300" />
+          <text class="auth-svg-label" x="170" y="283">③ TGT + OTT batch 요청</text>
+          <path class="auth-svg-line issue" marker-end="url(#auth-legacy-arrow)" d="M225 330 C190 330, 193 253, 155 253" />
+          <text class="auth-svg-label" x="205" y="365">④ blind-signed OTT batch</text>
+
+          <path class="auth-svg-line request" marker-end="url(#auth-legacy-arrow)" d="M155 218 H455" />
+          <text class="auth-svg-label request" x="285" y="201">⑤ relay / OHTTP · OTT 하나 / 요청</text>
+          <path class="auth-svg-line response" marker-end="url(#auth-legacy-arrow)" d="M455 250 H155" />
+          <text class="auth-svg-label response" x="326" y="274">encrypted response</text>
+
+          <g class="auth-svg-node device">
+            <rect x="28" y="176" width="128" height="92" rx="15" />
+            <text x="46" y="207">사용자 기기</text>
+            <text class="auth-svg-node-sub" x="46" y="229">PCC client</text>
+            <text class="auth-svg-node-sub" x="46" y="248">token store</text>
+          </g>
+          <g class="auth-svg-node identity">
+            <rect x="225" y="66" width="150" height="92" rx="15" />
+            <text x="244" y="97">PCC Identity</text>
+            <text x="244" y="117">Service</text>
+            <text class="auth-svg-node-sub" x="244" y="139">TGT 발급</text>
+          </g>
+          <g class="auth-svg-node tgs">
+            <rect x="225" y="280" width="150" height="92" rx="15" />
+            <text x="244" y="312">TGS</text>
+            <text class="auth-svg-node-sub" x="244" y="334">유효성 · fraud</text>
+            <text class="auth-svg-node-sub" x="244" y="352">rate limit</text>
+          </g>
+          <g class="auth-svg-node pcc-node">
+            <rect x="455" y="164" width="130" height="91" rx="15" />
+            <text x="474" y="196">PCC service</text>
+            <text class="auth-svg-node-sub" x="474" y="218">OTT 공개키</text>
+            <text class="auth-svg-node-sub" x="474" y="237">검증</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <article class="auth-flow-panel current">
+      <div class="auth-flow-panel-heading">
+        <span class="auth-flow-version">iOS / macOS 27+</span>
+        <h4>현재: TGS에 직접 인증 후 OTT 발급</h4>
+        <p>PCC Identity Service의 별도 역할이 TGS에 통합되고, OTT가 여전히 요청별 권한 증명으로 쓰인다.</p>
+      </div>
+      <div class="auth-svg-scroll" role="region" aria-label="iOS 27 이상 직접 OTT 인증 흐름" tabindex="0">
+        <svg class="auth-flow-svg" viewBox="0 0 640 390" role="img" aria-labelledby="current-auth-title current-auth-desc">
+          <title id="current-auth-title">iOS 27 이상 PCC 직접 OTT 인증 흐름</title>
+          <desc id="current-auth-desc">기기가 통합된 Token Granting Service에 직접 인증해 OTT 배치를 받고, 각 PCC 요청에 OTT 하나를 붙이는 흐름이다.</desc>
+          <defs>
+            <marker id="auth-current-arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path fill="#0f766e" d="M0,0 L0,8 L8,4 z" /></marker>
+          </defs>
+          <rect class="auth-svg-boundary" x="195" y="58" width="209" height="178" rx="18" />
+          <text class="auth-svg-boundary-label" x="216" y="83">PCC와 분리된 권한 서비스</text>
+          <rect class="auth-svg-boundary pcc" x="456" y="118" width="156" height="152" rx="18" />
+          <text class="auth-svg-boundary-label pcc" x="475" y="143">PCC 인프라</text>
+
+          <path class="auth-svg-line issue" marker-end="url(#auth-current-arrow)" d="M160 175 C195 175, 194 155, 225 155" />
+          <text class="auth-svg-label" x="165" y="138">① TGS 직접 인증</text>
+          <path class="auth-svg-line issue" marker-end="url(#auth-current-arrow)" d="M225 205 C190 205, 191 230, 160 230" />
+          <text class="auth-svg-label" x="183" y="258">② blind-signed OTT batch</text>
+          <path class="auth-svg-line request" marker-end="url(#auth-current-arrow)" d="M160 206 H470" />
+          <text class="auth-svg-label request" x="292" y="188">③ relay / OHTTP · OTT 하나 / 요청</text>
+          <path class="auth-svg-line response" marker-end="url(#auth-current-arrow)" d="M470 248 H160" />
+          <text class="auth-svg-label response" x="342" y="272">encrypted response</text>
+
+          <g class="auth-svg-node device">
+            <rect x="28" y="164" width="133" height="92" rx="15" />
+            <text x="47" y="196">사용자 기기</text>
+            <text class="auth-svg-node-sub" x="47" y="218">PCC client</text>
+            <text class="auth-svg-node-sub" x="47" y="237">token store</text>
+          </g>
+          <g class="auth-svg-node tgs">
+            <rect x="225" y="120" width="150" height="111" rx="15" />
+            <text x="245" y="151">TGS</text>
+            <text class="auth-svg-node-sub" x="245" y="174">Identity Service</text>
+            <text class="auth-svg-node-sub" x="245" y="193">capabilities merged</text>
+            <text class="auth-svg-node-sub" x="245" y="213">fraud · rate limit</text>
+          </g>
+          <g class="auth-svg-node pcc-node">
+            <rect x="470" y="164" width="118" height="91" rx="15" />
+            <text x="487" y="196">PCC service</text>
+            <text class="auth-svg-node-sub" x="487" y="218">OTT 공개키</text>
+            <text class="auth-svg-node-sub" x="487" y="237">검증</text>
+          </g>
+          <rect class="auth-svg-note" x="198" y="292" width="220" height="49" rx="12" />
+          <text class="auth-svg-note-text" x="217" y="315">별도 TGT 교환 단계 없음</text>
+          <text class="auth-svg-note-sub" x="217" y="332">token TTL·배치 크기는 공개 문서에 없음</text>
+        </svg>
+      </div>
+    </article>
+  </div>
+
+  <p class="diagram-caveat"><strong>해석 경계:</strong> 발급 단계에서 TGS는 eligibility, fraud, rate limit을 다루지만, blind signature의 unlinkability와 relay/OHTTP 경로가 PCC 추론 요청을 그 발급 인증과 직접 연결하지 못하게 하는 구조다. 이 그림은 Apple 원본 PNG를 임베드하지 않은, 출처 기반 재구성이다.</p>
+  <div class="ref-list">
+    <a class="source-ref" href="https://security.apple.com/documentation/private-cloud-compute/requestflow#client-authentication" target="_blank" rel="noreferrer">Apple, Client authentication (iOS/macOS 27+) ↗</a>
+    <a class="source-ref" href="https://security.apple.com/documentation/private-cloud-compute/requestflow#legacy-authentication-flow" target="_blank" rel="noreferrer">Apple, Legacy authentication flow (iOS/macOS 26 이하) ↗</a>
+  </div>
+  <SourceRefs refs={['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:56-78','apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116']} />
+</section>

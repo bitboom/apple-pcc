@@ -7,6 +7,7 @@ sidebar:
 import WhitepaperNotice from '../../../../components/WhitepaperNotice.astro';
 import WhitepaperSourceNote from '../../../../components/WhitepaperSourceNote.astro';
 import AppleSystemMap from '../../../../components/AppleSystemMap.astro';
+import AppleAuthenticationFlowDiagram from '../../../../components/AppleAuthenticationFlowDiagram.astro';
 import AppleClientTrustMatrix from '../../../../components/AppleClientTrustMatrix.astro';
 import AppleLoggingEgressMap from '../../../../components/AppleLoggingEgressMap.astro';
 import AppleTransparencyMap from '../../../../components/AppleTransparencyMap.astro';
@@ -46,6 +47,8 @@ Apple 문서가 반복해서 제시하는 축은 다섯 가지다. 요청 데이
 PCC 흐름은 사용자 기기에서 시작한다. 기기는 anonymous authorization을 받고, third-party relay/OHTTP 경로로 요청을 보낸다. PCC Gateway는 eligible node와 attestation 정보를 제공하고, 기기는 release transparency와 attestation bundle을 확인한 뒤 request payload key를 해당 node에만 release한다.
 
 <AppleSystemMap />
+
+<AppleAuthenticationFlowDiagram />
 
 ## Apple device가 신뢰하는 것
 

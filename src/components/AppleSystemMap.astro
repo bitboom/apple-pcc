@@ -1,24 +1,116 @@
 ---
 import SourceRefs from './SourceRefs.astro';
 ---
-<section class="visual-card apple-map-card" aria-label="Apple PCC system map">
+
+<section class="visual-card apple-map-card" aria-labelledby="apple-system-map-title">
   <div class="visual-heading">
-    <p class="visual-kicker">SYSTEM MAP</p>
-    <h3>Apple PCC 핵심 엔티티 맵</h3>
-    <p>요청 라우팅, 기기 검증, PCC node, release transparency, researcher tooling을 한 장으로 묶은 읽기용 도식이다.</p>
+    <p class="visual-kicker">REQUEST FLOW / TRUST BOUNDARIES</p>
+    <h3 id="apple-system-map-title">Apple PCC 요청 흐름과 신뢰 경계</h3>
+    <p>원문의 request-flow 그림에서 재사용한 핵심은 “누가 무엇을 보고, 어떤 경로로 요청·키·증거가 이동하는가”다. 카드는 해석 보조로 남기고, 아래에서는 방향·경계·검증 순서를 먼저 보이게 한다.</p>
   </div>
-  <div class="apple-lane-grid">
-    <article><span class="lane-title">사용자 기기</span><strong>Apple device</strong><p>Apple Intelligence orchestration, anonymous token, attestation validation, DEK wrapping.</p></article>
-    <article><span class="lane-title">라우팅/권한</span><strong>TGS / third-party relay / PCC Gateway</strong><p>unlinkable authorization, OHTTP relay, node attestation prefetch and routing.</p></article>
-    <article><span class="lane-title">PCC 신뢰 경계</span><strong>PCC node / CloudBoard / TIE</strong><p>attested software release, REK, stateless request processing, runtime assets.</p></article>
-    <article><span class="lane-title">검증 표면</span><strong>Transparency log / VRE / Report</strong><p>Merkle release log, public binaries, VRE, Apple Intelligence Report.</p></article>
+
+  <div class="pcc-flow-legend" aria-label="PCC 요청 흐름 범례">
+    <span><i class="pcc-legend-line request"></i> 암호화된 요청 / DEK wrapping</span>
+    <span><i class="pcc-legend-line response"></i> 암호화된 응답</span>
+    <span><i class="pcc-legend-line proof"></i> attestation · release proof</span>
+    <span><i class="pcc-legend-boundary"></i> PCC 신뢰 경계</span>
   </div>
-  <ol class="apple-flow-list">
-    <li><span>1</span><p>기기가 PCC 사용을 결정하고 anonymous authorization token을 받는다.</p></li>
-    <li><span>2</span><p>요청은 third-party relay/OHTTP 경로를 통해 PCC Gateway로 간다.</p></li>
-    <li><span>3</span><p>기기는 PCC node attestation과 release transparency inclusion을 검증한다.</p></li>
-    <li><span>4</span><p>DEK는 검증된 node의 REK로만 감싸지고, PCC node가 요청을 처리한다.</p></li>
-    <li><span>5</span><p>연구자는 transparency log, binaries, VRE, source subset, device report로 일부 속성을 재검토한다.</p></li>
-  </ol>
-  <SourceRefs refs={['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-33','apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:24-42','apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34','apple/wiki/sources/apple-private-cloud-compute/virtualresearchenvironment.md:22-45']} />
+
+  <p class="diagram-scroll-hint">↔ 세부 node와 request/response 화살표까지 보려면 다이어그램을 가로로 스크롤할 수 있습니다.</p>
+
+  <figure class="pcc-flow-figure">
+    <div class="pcc-flow-scroll" role="region" aria-label="Apple PCC 요청 흐름 다이어그램" tabindex="0">
+      <svg class="pcc-flow-svg" viewBox="0 0 1160 650" role="img" aria-labelledby="pcc-flow-title pcc-flow-desc">
+        <title id="pcc-flow-title">Apple PCC의 익명 권한, 요청, attestation, 응답 흐름</title>
+        <desc id="pcc-flow-desc">사용자 기기가 TGS에서 익명 권한 토큰을 받고, 제3자 relay와 PCC Gateway를 거쳐 attested PCC node에 암호화된 요청을 전달한다. 기기는 release transparency와 node attestation을 확인한 뒤에만 요청 키를 감싼다.</desc>
+        <defs>
+          <marker id="pcc-request-arrow" markerWidth="11" markerHeight="11" refX="8.5" refY="4.5" orient="auto" markerUnits="strokeWidth"><path fill="#0f766e" d="M0,0 L0,9 L9,4.5 z" /></marker>
+          <marker id="pcc-response-arrow" markerWidth="11" markerHeight="11" refX="8.5" refY="4.5" orient="auto" markerUnits="strokeWidth"><path fill="#475569" d="M0,0 L0,9 L9,4.5 z" /></marker>
+          <marker id="pcc-proof-arrow" markerWidth="11" markerHeight="11" refX="8.5" refY="4.5" orient="auto" markerUnits="strokeWidth"><path fill="#2563eb" d="M0,0 L0,9 L9,4.5 z" /></marker>
+        </defs>
+
+        <rect class="pcc-svg-boundary auth" x="305" y="38" width="248" height="177" rx="22" />
+        <text class="pcc-svg-boundary-label" x="329" y="68">권한 발급 경계</text>
+        <rect class="pcc-svg-boundary pcc" x="694" y="255" width="402" height="273" rx="24" />
+        <text class="pcc-svg-boundary-label pcc" x="720" y="286">PCC 인프라 / attested release</text>
+
+        <path class="pcc-svg-line token" marker-end="url(#pcc-proof-arrow)" d="M286 151 H352" />
+        <text class="pcc-svg-label token" x="272" y="128">① eligibility / rate limit</text>
+        <path class="pcc-svg-line token" marker-end="url(#pcc-proof-arrow)" d="M352 185 H286" />
+        <text class="pcc-svg-label token" x="294" y="209">② blind-signed token batch</text>
+
+        <path class="pcc-svg-line request" marker-end="url(#pcc-request-arrow)" d="M286 404 H385" />
+        <path class="pcc-svg-line request" marker-end="url(#pcc-request-arrow)" d="M555 404 H716" />
+        <path class="pcc-svg-line request" marker-end="url(#pcc-request-arrow)" d="M840 404 H918" />
+        <text class="pcc-svg-label request" x="321" y="382">③ encrypted request + OTT</text>
+        <text class="pcc-svg-label request" x="568" y="382">OHTTP relay</text>
+        <text class="pcc-svg-label request" x="846" y="382">DEK → REK</text>
+
+        <path class="pcc-svg-line proof" marker-end="url(#pcc-proof-arrow)" d="M716 350 C646 350, 623 290, 553 290" />
+        <text class="pcc-svg-label proof" x="527" y="266">attestation bundle</text>
+        <path class="pcc-svg-line proof" marker-end="url(#pcc-proof-arrow)" d="M916 323 C879 240, 830 205, 775 205" />
+        <text class="pcc-svg-label proof" x="800" y="221">release measurement</text>
+        <path class="pcc-svg-line proof" marker-end="url(#pcc-proof-arrow)" d="M775 176 C705 176, 655 220, 553 220" />
+        <text class="pcc-svg-label proof" x="580" y="193">inclusion / consistency proof</text>
+
+        <path class="pcc-svg-line response" marker-end="url(#pcc-response-arrow)" d="M918 482 H840" />
+        <path class="pcc-svg-line response" marker-end="url(#pcc-response-arrow)" d="M716 482 H555" />
+        <path class="pcc-svg-line response" marker-end="url(#pcc-response-arrow)" d="M385 482 H286" />
+        <text class="pcc-svg-label response" x="554" y="511">④ encrypted response · relay 경유</text>
+
+        <g class="pcc-svg-node device">
+          <rect x="62" y="330" width="224" height="182" rx="18" />
+          <text x="84" y="364">사용자 기기</text>
+          <text class="pcc-svg-node-sub" x="84" y="390">Apple Intelligence orchestration</text>
+          <text class="pcc-svg-node-sub" x="84" y="415">token store · OHTTP client</text>
+          <text class="pcc-svg-node-sub" x="84" y="440">attestation / release proof 검증</text>
+          <text class="pcc-svg-node-sub" x="84" y="465">검증 후에만 DEK를 REK로 wrap</text>
+        </g>
+        <g class="pcc-svg-node tgs">
+          <rect x="352" y="96" width="174" height="108" rx="18" />
+          <text x="375" y="130">TGS / client auth</text>
+          <text class="pcc-svg-node-sub" x="375" y="155">eligibility · fraud</text>
+          <text class="pcc-svg-node-sub" x="375" y="178">rate limit · token issue</text>
+        </g>
+        <g class="pcc-svg-node relay">
+          <rect x="385" y="356" width="170" height="99" rx="18" />
+          <text x="408" y="389">Third-party relay</text>
+          <text class="pcc-svg-node-sub" x="408" y="413">Oblivious Relay</text>
+          <text class="pcc-svg-node-sub" x="408" y="434">PCC에 source IP 비노출</text>
+        </g>
+        <g class="pcc-svg-node gateway">
+          <rect x="716" y="356" width="124" height="99" rx="18" />
+          <text x="736" y="389">PCC Gateway</text>
+          <text class="pcc-svg-node-sub" x="736" y="413">eligible node</text>
+          <text class="pcc-svg-node-sub" x="736" y="434">routing</text>
+        </g>
+        <g class="pcc-svg-node node">
+          <rect x="918" y="340" width="150" height="131" rx="18" />
+          <text x="940" y="374">PCC node</text>
+          <text class="pcc-svg-node-sub" x="940" y="399">CloudBoard / PCC app</text>
+          <text class="pcc-svg-node-sub" x="940" y="421">REK · stateless processing</text>
+          <text class="pcc-svg-node-sub" x="940" y="445">proxy → worker 가능</text>
+        </g>
+        <g class="pcc-svg-node transparency">
+          <rect x="775" y="99" width="178" height="105" rx="18" />
+          <text x="799" y="133">Transparency Service</text>
+          <text class="pcc-svg-node-sub" x="799" y="158">public Merkle release log</text>
+          <text class="pcc-svg-node-sub" x="799" y="181">auditor / VRE surface</text>
+        </g>
+
+        <rect class="pcc-svg-note" x="62" y="555" width="1006" height="53" rx="15" />
+        <text class="pcc-svg-note-text" x="84" y="579">핵심 경계: TGS는 자격과 제한을 다루고, relay는 source IP를 감추며, 기기는 node 증거를 검증한 뒤에만 private request key를 release한다.</text>
+        <text class="pcc-svg-note-sub" x="84" y="598">운영 backend retention, operator ACL, token TTL·batch size는 이 공개 흐름만으로 확인되지 않는 별도 질문이다.</text>
+      </svg>
+    </div>
+    <figcaption>Apple의 원문 request-flow 구조를 기반으로 한 한국어 재구성. 실선은 요청·응답, 파선은 attestation / release transparency 증거다.</figcaption>
+  </figure>
+
+  <div class="pcc-flow-summary-grid">
+    <article><span>권한</span><strong>익명 토큰은 추론 요청의 계정·기기 인증을 대체한다.</strong><p>자격 확인과 rate limit은 발급 단계에 남지만, OTT redemption은 발급 요청과 암호학적으로 unlinkable하도록 설명된다.</p></article>
+    <article><span>전송</span><strong>Relay/OHTTP는 PCC가 source IP를 직접 보지 못하게 한다.</strong><p>요청 payload와 key material은 HPKE 기반의 암호화된 경로로 이동하며, routing metadata는 별도 최소 경계로 남는다.</p></article>
+    <article><span>키 release</span><strong>기기는 attested node에만 request DEK를 감싼다.</strong><p>node attestation과 release transparency inclusion이 통과해야 private request를 복호화할 key path가 열린다.</p></article>
+  </div>
+
+  <SourceRefs refs={['apple/wiki/sources/apple-private-cloud-compute/requestflow.md:26-35','apple/wiki/sources/apple-private-cloud-compute/requestflow.md:56-78','apple/wiki/sources/apple-private-cloud-compute/requestflow.md:101-116','apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:24-42','apple/wiki/sources/apple-private-cloud-compute/requesthandling.md:67-91','apple/wiki/sources/apple-private-cloud-compute/releasetransparency.md:22-34']} />
 </section>
