@@ -1,0 +1,67 @@
+---
+const steps = [
+  {
+    number: '01',
+    label: 'VRE 재현 조건',
+    title: '연구자 제어 구성에서 archive 공급',
+    body: 'VRE의 로컬 구성·HTTP 서비스가 연구자가 만든 tar를 darwin-init 다운로드 목록에 넣었다. 이는 production 구성 공급 경로가 입증됐다는 뜻이 아니다.',
+    tone: 'context',
+  },
+  {
+    number: '02',
+    label: '취약 지점',
+    title: 'generic extractor의 경로 검증 누락',
+    body: 'darwin-init은 tar를 generic extractor로 처리했고, archive entry 경로를 충분히 제한하지 않은 채 출력 경로에 결합했다.',
+    tone: 'risk',
+  },
+  {
+    number: '03',
+    label: '직접 관찰',
+    title: 'root 권한의 경계 밖 파일 쓰기',
+    body: 'PID 1/root로 실행되는 프로세스가 writable data volume에 공격자 제어 파일을 남겼고, 그 파일은 userspace reboot 뒤에도 유지됐다.',
+    tone: 'risk',
+  },
+  {
+    number: '04',
+    label: '부팅 지속',
+    title: '유효한 cryptex 구조와 결합',
+    body: '연구자는 traversal entry와 구조적으로 유효한 cryptex bundle을 결합해 후속 검사와 userspace reboot가 끝나는 흐름을 보였다.',
+    tone: 'neutral',
+  },
+  {
+    number: '05',
+    label: 'VRE 영향',
+    title: 'telemetry 전달 목적지 변경',
+    body: 'writable 설정이 splunkloggingd의 목적지를 바꿔 VRE node·inference telemetry가 연구자 endpoint로 전달됐다.',
+    tone: 'evidence',
+  },
+];
+---
+
+<figure class="cve-flow" aria-labelledby="cve-flow-title cve-flow-caption">
+  <div class="visual-heading">
+    <p class="visual-kicker">PUBLIC VRE POC</p>
+    <h3 id="cve-flow-title">재현된 공격 흐름</h3>
+    <p>공식 공격 전제와 연구자가 VRE에서 사용한 재현 조건을 같은 것으로 취급하지 않는다.</p>
+  </div>
+
+  <ol class="cve-flow-list">
+    {steps.map((step) => (
+      <li class={`cve-flow-step ${step.tone}`}>
+        <span class="cve-flow-number" aria-hidden="true">{step.number}</span>
+        <div>
+          <span class="cve-flow-label">{step.label}</span>
+          <strong>{step.title}</strong>
+          <p>{step.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="cve-flow-boundary" role="note">
+    <p><strong>입증된 범위</strong> Apple VRE의 root 권한 파일 쓰기, 정상 userspace reboot, telemetry redirection과 VRE-local metadata 관찰</p>
+    <p><strong>입증되지 않은 범위</strong> production PCC 침해, 취약점 기반 root shell 획득, 실사용자 prompt·response 원문 유출</p>
+  </div>
+
+  <figcaption id="cve-flow-caption">연구자 공개 글을 바탕으로 재구성했다. exploit 코드, 악성 archive, 재현용 설정값은 제공하지 않는다.</figcaption>
+</figure>

@@ -16,6 +16,7 @@ export default defineConfig({
         {
           label: 'Apple Private Cloud Compute',
           items: [
+            { label: 'CVE-2026-20685 분석', slug: 'projects/apple-pcc/cve-2026-20685' },
             { label: '백서', slug: 'projects/apple-pcc/whitepaper' },
             { label: '기술 부록', slug: 'projects/apple-pcc/technical-appendix' },
             { label: '출처와 근거', slug: 'projects/apple-pcc/evidence' },
